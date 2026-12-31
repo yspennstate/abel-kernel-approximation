@@ -1,0 +1,2133 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\title
+{Sharp coefficient estimates for polynomial approximation
+of the Abel kernel}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim
+Benin School of Computer Science and Engineering, The Hebrew
+University of Jerusalem, Jerusalem, Israel. Work done while in
+research partnership with Axia (BRAG Research Partnership).}
+
+\date{December 2026}
+
+\subjclass[2020]{41A10, 41A25, 30E10, 30H50}
+
+\keywords{Polynomial approximation, weighted coefficient norm,
+Abel kernel, analytic continuation, harmonic measure}
+
+\begin{document}
+
+\begin{abstract}
+We determine the relative error of best approximation to the
+geometric sequence $(e^{-(s+1)/m})_{s\geq0}$ by the first $N$
+members of a polynomial system defined by a rational generating
+function. In the absolute coefficient norm with weights
+$(s+1)^\beta$, for $0<\beta<7$, the error is comparable to
+$\min\{1,(m/N^{3/4})^{7-\beta}\}$, uniformly for real $m\geq2$
+and integers $N\geq1$. For $\beta=3/4$ the relative error tends to
+zero precisely when $N/m^{4/3}$ tends to infinity. An exact dual
+formula converts annihilation of the first $N$ polynomials into a
+zero of order at least $2N+1$ of an analytic function. A harmonic
+barrier and a positive integral representation give matching bounds.
+\end{abstract}
+
+\maketitle
+
+\pagestyle{headings}
+\markboth{SHARP COEFFICIENT ESTIMATES FOR POLYNOMIAL APPROXIMATION OF THE ABEL KERNEL}{SHARP COEFFICIENT ESTIMATES FOR POLYNOMIAL APPROXIMATION OF THE ABEL KERNEL}
+\section{Introduction}\label{sec:intro}
+
+The coefficients of the Abel kernel $q/(1-qB)$ decay
+geometrically. When $q=e^{-1/m}$, the terms with indices of order
+$m$ contribute a fixed fraction of its weighted absolute
+coefficient norm. We consider approximation to this kernel by a
+particular sequence of polynomial spaces, with the norm taken on
+the coefficients. For $0<\beta<7$, real $m\geq2$ and integers
+$N\geq1$, Theorem~\ref{thm:main} gives
+\[
+ \frac{D_N(m)}{S_p(q)}
+ \asymp_p\min\{1,(m/N^{3/4})^{7-\beta}\},
+ \qquad p=1+\beta.
+\]
+
+Seco and T\'ellez \cite[Theorem~1.5]{ST} obtained cyclicity
+criteria and estimates for optimal approximation errors for a
+fixed polynomial whose zeros form a nonempty subset of the unit
+circle. Their results include weighted absolute coefficient norms.
+In their setting one approximates the constant function by
+polynomial multiples of the fixed polynomial. Here the target
+$q/(1-qB)$ varies with $m$, and the recurrence \eqref{eq:rec}
+determines the approximation spaces. The fixed-polynomial
+estimates therefore do not give the dependence on both $m$ and
+$N$ in \eqref{eq:main}.
+
+For comparison, if every polynomial of degree at most $2N-2$ is
+available, the best approximation is obtained by keeping the first
+$2N-1$ coefficients. The error in the norm with weights
+$(s+1)^\beta$ is exactly
+\[
+ \sum_{j\geq2N}j^\beta q^j.
+\]
+Indeed, every polynomial of the prescribed degree leaves these
+coefficients unchanged, and truncation attains their total
+contribution. The spaces considered here have dimension $N$ and
+maximal degree $2N-2$. Their coefficients of lower degree satisfy
+additional linear constraints. The omitted tail therefore supplies
+only part of the error.
+
+The Hahn--Banach distance formula gives the exact dual
+description \eqref{eq:maindual}. It leaves open how the
+annihilation constraints affect the size of the supremum.
+For the system of Section~\ref{sec:model}, the rational
+generating function converts these constraints into a zero
+of order at least $2N+1$ of an odd analytic difference $g$
+(Lemma~\ref{lem:finite}). The quantitative step is the estimate
+\[
+ |g(it)|\leq A_p\min(1,t)e^{pt}
+             \exp(-a_pNe^{-4t/3}),\qquad t\geq0,
+\]
+where $p=1+\beta$ and the two positive constants depend only on
+$p$. The exponent $4/3$ is determined by the width of a strip.
+The integral that recovers the value of the functional has a
+weight decaying at rate $8$. The difference between this decay
+rate and the allowed growth rate $p$ gives the exponent
+$8-p=7-\beta$.
+
+The exact dual formula \eqref{eq:maindual} gives the same
+comparison for the dual supremum after multiplication by $m^p$.
+At $\beta=3/4$ the relative error tends to zero if and only if
+$N/m^{4/3}$ tends to infinity.
+
+Section~\ref{sec:model} defines the system and states the theorem.
+Section~\ref{sec:dual} gives the exact dual formula and the
+annihilation identity. Section~\ref{sec:integral} proves the
+integral representation and its converse.
+Section~\ref{sec:propagation} proves the propagation estimate,
+and Section~\ref{sec:proof} gives both bounds.
+Section~\ref{sec:checks} contains finite-order identities and
+computational checks.
+
+\section{Model}\label{sec:model}
+
+Let \phantomsection\label{nt:pi}$\pi$ denote the circular constant.
+We use \phantomsection\label{nt:cos}$\cos$ and
+\phantomsection\label{nt:sin}$\sin$ for the cosine and sine,
+with angles measured in radians.
+Put \phantomsection\label{nt:lambda}$\lambda=\pi/8$,
+\phantomsection\label{nt:C}$C=\cos\lambda$,
+\phantomsection\label{nt:c}$c=\sin\lambda$ and
+\phantomsection\label{nt:H}$H=C+c$. The squares
+\phantomsection\label{nt:Hsq}$H^2=(C+c)^2$ and
+\phantomsection\label{nt:csq}$c^2=\sin^2\lambda$
+occur in the polynomial coefficients.
+
+Let \phantomsection\label{nt:B}$B$ be the polynomial variable and
+put \phantomsection\label{nt:u}$u=(1-B)/H$, with
+\phantomsection\label{nt:usq}$u^2=(1-B)^2/H^2$.
+Use \phantomsection\label{nt:w}$w$ as a formal generating
+variable and \phantomsection\label{nt:wsq}$w^2$ for its square.
+For positive integers \phantomsection\label{nt:k}$k$, the
+coefficient of \phantomsection\label{nt:wk}$w^k$ defines the
+polynomial \phantomsection\label{nt:F}$F_k=F_k(B)$ in
+\begin{equation}\label{eq:gen}
+ \sum_{k\geq1}w^kF_k(B)
+ =\frac{w}{1-w(Cu+c^2u^2)+w^2u^2/4}.
+\end{equation}
+The coefficient of $w$ gives
+\phantomsection\label{nt:Fone}$F_1=1$.
+With the initial value
+\phantomsection\label{nt:Fzero}$F_0=0$, comparison of
+coefficients gives the next polynomial
+\phantomsection\label{nt:Fnext}$F_{k+1}$ in terms of $F_k$ and
+\phantomsection\label{nt:Fprev}$F_{k-1}$ by
+\begin{equation}\label{eq:rec}
+ F_{k+1}=(Cu+c^2u^2)F_k-\frac{u^2}{4}F_{k-1},
+ \qquad k\geq1.
+\end{equation}
+
+We index coefficients by integers
+\phantomsection\label{nt:s}$s\geq0$ and write
+\phantomsection\label{nt:coef}$[B^s]P$ for the coefficient of
+$B^s$ in a polynomial $P$.
+Fix \phantomsection\label{nt:beta}$0<\beta<7$ and put
+\phantomsection\label{nt:p}$p=1+\beta$, so $1<p<8$.
+The coefficient weight is
+\phantomsection\label{nt:weightcoef}$(s+1)^\beta=(s+1)^{p-1}$.
+
+Let \phantomsection\label{nt:X}$X_\beta$ be the space of real or
+complex sequences \phantomsection\label{nt:a}$a=(a_s)_{s\geq0}$,
+where \phantomsection\label{nt:as}$a_s$ denotes the coefficient
+of index $s$, with finite norm
+\phantomsection\label{nt:norm}$\|a\|_\beta$ given below.
+Here \phantomsection\label{nt:abs}$|\cdot|$ denotes absolute
+value or complex modulus.
+\[
+ \|a\|_\beta=\sum_{s\geq0}(s+1)^\beta|a_s|.
+\]
+We also write \phantomsection\label{nt:Xp}$X_{p-1}=X_\beta$.
+A polynomial is identified with its coefficient sequence,
+extended by zeros.
+
+For an integer \phantomsection\label{nt:N}$N\geq1$, let
+\phantomsection\label{nt:span}$\operatorname{span}$ denote the
+linear span over the chosen scalar field. The approximation space
+\phantomsection\label{nt:V}$V_N$ is
+\[
+ V_N=\operatorname{span}\{F_1,\ldots,F_N\}.
+\]
+For a real parameter \phantomsection\label{nt:m}$m\geq2$, put
+\phantomsection\label{nt:q}$q=e^{-1/m}$. Here
+\phantomsection\label{nt:exp}$e^x=\exp(x)$ denotes the natural
+exponential. In particular,
+\phantomsection\label{nt:qexp}$e^{-1/m}$ is the geometric ratio.
+Define the target sequence
+\phantomsection\label{nt:target}$a^{(m)}=(q^{s+1})_{s\geq0}$.
+Its coefficient of index $s$ is
+\phantomsection\label{nt:targets}$a^{(m)}_s=q^{s+1}$, where
+\phantomsection\label{nt:qsp}$q^{s+1}=e^{-(s+1)/m}$.
+Thus \phantomsection\label{nt:targetexp}$e^{-(s+1)/m}$ is the
+exponential form of the target coefficient.
+
+Write \phantomsection\label{nt:P}$P$ for an approximating
+polynomial. The distance
+\phantomsection\label{nt:dist}$\operatorname{dist}_{X_\beta}$
+is taken in the norm of $X_\beta$. Define the absolute error
+\phantomsection\label{nt:D}$D_N(m)$ as the
+\phantomsection\label{nt:inf}$\inf$ (infimum) of the errors over
+$V_N$,
+\[
+ D_N(m)=\operatorname{dist}_{X_\beta}(a^{(m)},V_N)
+       =\inf_{P\in V_N}\|a^{(m)}-P\|_\beta.
+\]
+With \phantomsection\label{nt:j}$j=s+1$, the positive coefficient
+index, the weight \phantomsection\label{nt:jbeta}$j^\beta$
+can also be written as \phantomsection\label{nt:jweight}$j^{p-1}$.
+The geometric factor is
+\phantomsection\label{nt:qj}$q^j=e^{-j/m}$.
+The target norm \phantomsection\label{nt:S}$S_p(q)$ is
+\[
+ S_p(q)=\sum_{j\geq1}j^{p-1}q^j=\|a^{(m)}\|_\beta.
+\]
+Our relative error is
+\phantomsection\label{nt:relative}$D_N(m)/S_p(q)$.
+
+We use \phantomsection\label{nt:comparison}$\lesssim_p$ for an
+upper bound up to a positive constant depending only on $p$,
+\phantomsection\label{nt:reverse}$\gtrsim_p$ for the reverse
+inequality and \phantomsection\label{nt:asymp}$\asymp_p$ for the
+two inequalities together. The corresponding symbols
+\phantomsection\label{nt:less}$\lesssim$,
+\phantomsection\label{nt:greater}$\gtrsim$ and
+\phantomsection\label{nt:equiv}$\asymp$ without subscripts use
+absolute constants.
+The notation \phantomsection\label{nt:O}$O$ denotes a bound in
+absolute value up to a constant. In local Taylor estimates the
+constant may depend on the analytic function and the fixed order
+of vanishing. Elsewhere a subscript indicates any dependence
+beyond an absolute constant.
+
+The approximation scale is
+\phantomsection\label{nt:Nscale}$N^{3/4}$ and its reciprocal is
+\phantomsection\label{nt:Ninverse}$N^{-3/4}$.
+The corresponding order for a target of scale $m$ is
+\phantomsection\label{nt:mscale}$m^{4/3}$.
+The target norm has scale \phantomsection\label{nt:mp}$m^p$,
+as shown in \eqref{eq:normal}.
+The error exponent is
+\phantomsection\label{nt:gamma}$\gamma=8-p=7-\beta>0$.
+We write \phantomsection\label{nt:min}$\min$ for the minimum,
+\phantomsection\label{nt:max}$\max$ for the maximum and
+\phantomsection\label{nt:sup}$\sup$ for the supremum.
+
+\begin{theorem}\label{thm:main}
+For every fixed $0<\beta<7$, uniformly for real $m\geq2$ and
+integers $N\geq1$,
+\begin{equation}\label{eq:main}
+ \frac{D_N(m)}{S_p(q)}
+ \asymp_p
+ \min\left\{1,\left(\frac{m}{N^{3/4}}\right)^{7-\beta}\right\}.
+\end{equation}
+The exact dual formula and the corresponding estimate are
+\begin{equation}\label{eq:maindual}
+ \begin{aligned}
+ D_N(m)
+ &=\sup_{\substack{
+       |\ell_s|\leq(s+1)^\beta\ (s\geq0)\\
+       \sum_{s\geq0}\ell_s[B^s]F_k=0\ (1\leq k\leq N)}}
+       \left|\sum_{s\geq0}\ell_s q^{s+1}\right|\\
+ &\asymp_p m^p
+   \min\left\{1,\left(\frac{m}{N^{3/4}}\right)^{7-\beta}\right\}.
+ \end{aligned}
+\end{equation}
+Both statements hold over the real and complex scalar fields.
+\end{theorem}
+
+\begin{corollary}\label{cor:threshold}
+For $\beta=3/4$ the relative error tends to zero along a sequence
+of parameters if and only if
+\[
+ \frac{N}{m^{4/3}}\longrightarrow\infty.
+\]
+In particular, with
+\phantomsection\label{nt:n}$n=m^2$ and $m=\sqrt n$, the condition
+is $N/n^{2/3}\longrightarrow\infty$, where
+\phantomsection\label{nt:nscale}$n^{2/3}=m^{4/3}$.
+\end{corollary}
+
+\begin{proof}
+At $\beta=3/4$ the right hand side of \eqref{eq:main} is
+\[
+ \min\{1,(N/m^{4/3})^{-75/16}\}.
+\]
+Both implications follow from the uniform comparison.
+\end{proof}
+
+Write \phantomsection\label{nt:deg}$\deg$ for polynomial degree
+and \phantomsection\label{nt:dim}$\dim$ for vector-space
+dimension. The degree of $F_k$ is
+\phantomsection\label{nt:degreevalue}$2k-2$, and its leading
+coefficient is
+\phantomsection\label{nt:leading}$(c^2/H^2)^{k-1}$.
+Indeed, the recurrence gives
+\[
+ \deg F_k=2k-2,\qquad
+ [B^{2k-2}]F_k=(c^2/H^2)^{k-1}.
+\]
+The assertion holds for $F_1$, and only the quadratic term
+multiplying $F_k$ contributes to the highest degree of $F_{k+1}$.
+The distinct degrees imply $\dim V_N=N$. Every approximant leaves
+the coefficients with $s\geq2N-1$ unchanged. The corresponding
+tail \phantomsection\label{nt:tail}$\sum_{j\geq2N}j^{p-1}q^j$
+gives the lower bound
+\begin{equation}\label{eq:tail}
+ D_N(m)\geq\sum_{j\geq2N}j^{p-1}q^j>0.
+\end{equation}
+The estimate in Theorem~\ref{thm:main} also accounts for the
+constraints on the lower coefficients.
+
+We will use the normalization
+\begin{equation}\label{eq:normal}
+ S_p(e^{-1/m})\asymp_p m^p.
+\end{equation}
+For the lower bound sum over the integers $m\leq j\leq2m$.
+There are at least a constant times $m$ such integers, and each
+summand is at least $m^{p-1}e^{-2}$.
+
+For the upper bound let
+\phantomsection\label{nt:ceiling}$\lceil m\rceil$ be the least
+integer at least $m$. Separate the sum into blocks indexed by
+\phantomsection\label{nt:block}$r=0,1,2,\ldots$.
+On the block
+\[
+ r\lceil m\rceil<j\leq(r+1)\lceil m\rceil
+\]
+the geometric factor is at most
+\phantomsection\label{nt:blockexp}$e^{-r}$.
+The contribution of this block is at most
+\[
+ \lceil m\rceil^p(r+1)^{p-1}e^{-r}.
+\]
+Summing over $r$ proves \eqref{eq:normal}.
+
+\section{Duality and finite annihilation}\label{sec:dual}
+
+We first work over the complex numbers. A continuous linear
+functional \phantomsection\label{nt:ell}$\ell$ on $X_\beta$ has
+coordinates \phantomsection\label{nt:ells}$\ell_s=\ell(B^s)$
+and acts by
+\[
+ \ell(a)=\sum_{s\geq0}\ell_s a_s.
+\]
+Its dual norm \phantomsection\label{nt:dualnorm}$\|\ell\|$ is
+\[
+ \|\ell\|=\sup_{s\geq0}\frac{|\ell_s|}{(s+1)^{p-1}}.
+\]
+Evaluation on single coordinates gives one inequality, and the
+triangle inequality gives the other. Conversely, every coordinate
+sequence satisfying this bound defines a continuous functional by
+the displayed series.
+
+Write \phantomsection\label{nt:ann}$\ell|_{V_N}=0$ when $\ell$
+vanishes on every member of $V_N$. Since $V_N$ is finite
+dimensional and closed, the Hahn--Banach distance formula gives
+\begin{equation}\label{eq:dual}
+ D_N(m)=
+ \sup_{\substack{\|\ell\|\leq1\\\ell|_{V_N}=0}}
+ \left|\sum_{s\geq0}\ell_s q^{s+1}\right|.
+\end{equation}
+For one direction, apply each functional to $a^{(m)}-P$ and take
+the infimum over $P\in V_N$. For the reverse direction, consider
+the quotient space
+\phantomsection\label{nt:quotient}$X_\beta/V_N$ with its quotient
+norm. The image of $a^{(m)}$ has norm $D_N(m)>0$ by
+\eqref{eq:tail}. On its one-dimensional span take the norm-one
+functional that maps this image to $D_N(m)$. Extend the functional
+by Hahn--Banach and compose with the quotient map. This proves
+\eqref{eq:dual}. Writing out the coordinate constraints gives the
+equality in \eqref{eq:maindual}.
+
+Put \phantomsection\label{nt:d}$d=(C-c)/2$.
+For a complex variable \phantomsection\label{nt:b}$b$ with
+$\Re b>d$, put
+\phantomsection\label{nt:xi}$\xi(b)=(b-C)/(b+c)$.
+Here \phantomsection\label{nt:Re}$\Re$ and
+\phantomsection\label{nt:Im}$\Im$ denote real and imaginary
+parts. Associate to $\ell$ the analytic function
+\phantomsection\label{nt:Q}$Q$ given by
+\begin{equation}\label{eq:Q}
+ Q(b)=\sum_{s\geq0}\ell_s\xi(b)^{s+1}.
+\end{equation}
+Direct subtraction gives
+\begin{equation}\label{eq:disk}
+ 1-|\xi(b)|^2=\frac{2H(\Re b-d)}{|b+c|^2}.
+\end{equation}
+Thus $\xi$ maps the half-plane $\Re b>d$ onto the open unit disk,
+and the series converges locally uniformly there. In particular
+$Q(C)=0$.
+
+If $\|\ell\|\leq1$, then
+\begin{equation}\label{eq:growth}
+ |Q(b)|\lesssim_p
+ (1-|\xi(b)|)^{-p}
+ \lesssim_p\left(\frac{|b+c|^2}{\Re b-d}\right)^p.
+\end{equation}
+For the first inequality use the exponential majorant
+\phantomsection\label{nt:diskexp}$e^{-j(1-|\xi|)}$ in
+\[
+ |\xi|^j\leq e^{-j(1-|\xi|)}.
+\]
+The block estimate proving \eqref{eq:normal} applies with
+$m=(1-|\xi|)^{-1}$ when $|\xi|>1/2$. The series is bounded by
+a constant depending only on $p$ when $|\xi|\leq1/2$.
+The second inequality follows from \eqref{eq:disk}.
+
+Write \phantomsection\label{nt:cosh}$\cosh$ for the hyperbolic
+cosine and \phantomsection\label{nt:sinh}$\sinh$ for the
+hyperbolic sine. Define the evaluation height
+\phantomsection\label{nt:Y}$Y>0$ by
+\begin{equation}\label{eq:Y}
+ \cosh Y=\frac{C+cq}{1-q}.
+\end{equation}
+Then $\xi(\cosh Y)=q$, and \eqref{eq:dual} becomes
+\begin{equation}\label{eq:evaluation}
+ D_N(m)=
+ \sup_{\substack{\|\ell\|\leq1\\\ell|_{V_N}=0}}
+ |Q(\cosh Y)|.
+\end{equation}
+The lower endpoint of the range of $q$ is
+\phantomsection\label{nt:qminimum}$e^{-1/2}$.
+Since $q\geq e^{-1/2}$, equation \eqref{eq:Y} gives $Y>1$.
+Also $1-e^{-1/m}\asymp m^{-1}$. The exponential height
+\phantomsection\label{nt:eY}$e^Y$ is therefore comparable to
+$m$, and the corresponding norm scale is
+\phantomsection\label{nt:epY}$e^{pY}$. More precisely,
+\begin{equation}\label{eq:Yscale}
+ e^Y\asymp m,\qquad S_p(q)\asymp_p e^{pY}.
+\end{equation}
+
+For a complex angle \phantomsection\label{nt:theta}$\theta$, put
+\phantomsection\label{nt:f}$f(\theta)=Q(\cos\theta)$ wherever
+$\Re\cos\theta>d$. For a complex increment
+\phantomsection\label{nt:h}$h$, define the difference
+\phantomsection\label{nt:g}$g(h)$ by
+\begin{equation}\label{eq:jump}
+ g(h)=f(\lambda+h)-f(-\lambda+h)
+\end{equation}
+where both terms exist. The function $f$ is even, so $g$ is odd.
+In particular, $g$ is analytic near zero and along the imaginary
+axis.
+
+\begin{lemma}\label{lem:finite}
+Let \phantomsection\label{nt:bpm}$b_\pm=\cos(\lambda\pm h)$ and
+specialize the generating variable to
+\phantomsection\label{nt:wh}$w=2(1-\cos h)$.
+For $h$ near zero,
+\begin{equation}\label{eq:finite}
+ \sum_{k\geq1}w^{k-1}\ell(F_k)
+ =H\frac{Q(b_+)-Q(b_-)}{b_+-b_-}.
+\end{equation}
+The quotient is interpreted by continuity at zero. The required
+order of vanishing is at least
+\phantomsection\label{nt:order}$2N+1$. Consequently
+\begin{equation}\label{eq:zero}
+ \ell|_{V_N}=0
+ \quad\Longleftrightarrow\quad
+ g(h)=O(h^{2N+1})\quad(h\longrightarrow0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The sum and product of $b_+-C$ and $b_--C$ are $-Cw$ and
+$-c^2w+w^2/4$, respectively. Hence
+\[
+ (1+(b_+-C)u)(1+(b_--C)u)
+ =1-w(Cu+c^2u^2)+w^2u^2/4.
+\]
+For $b$ near $C$ the geometric series
+\[
+ \frac{b-C}{1+(b-C)u}
+ =H\sum_{s\geq0}\xi(b)^{s+1}B^s
+\]
+converges in $X_\beta$. Indeed,
+\[
+ 1+(b-C)u=\frac{b+c}{H}(1-\xi(b)B).
+\]
+Subtract the geometric-series identity at $b_+$ and $b_-$ and
+divide by $b_+-b_-$. The resulting left hand side is the
+reciprocal of the displayed product.
+
+Dividing \eqref{eq:gen} by $w$ replaces the factor $w^k$ by
+\phantomsection\label{nt:wshift}$w^{k-1}$.
+Applying $\ell$ therefore gives \eqref{eq:finite}. The generating
+series converges in the coefficient norm for sufficiently small
+$w$. To see this directly, multiplication by $B$ has norm at most
+$2^\beta$ on $X_\beta$, since $(s+2)/(s+1)\leq2$.
+Multiplication by each fixed polynomial in the recurrence is
+bounded. The recurrence consequently bounds $\|F_k\|_\beta$
+by a geometric sequence in $k$.
+
+Since $b_+-b_-=-2c\sin h$ and $f$ is even, we obtain
+\[
+ g(h)=-\frac{2c}{H}\sin h
+       \sum_{k\geq1}w^{k-1}\ell(F_k).
+\]
+We have $w=h^2+O(h^4)$ and $\sin h=h+O(h^3)$.
+If the first nonzero term of the sum has index $k$, the order of
+the zero of $g$ is $2k-1$. Thus the first $N$ functional values
+vanish exactly when $g$ vanishes to order at least $2N+1$.
+The corresponding power
+\phantomsection\label{nt:zeroorder}$h^{2N+1}$ in
+\eqref{eq:zero} also covers the case where $g$ vanishes
+identically.
+\end{proof}
+
+\section{A positive integral and its inverse}\label{sec:integral}
+
+Write \phantomsection\label{nt:i}$i=\sqrt{-1}$,
+\phantomsection\label{nt:tanh}$\tanh=\sinh/\cosh$ and
+\phantomsection\label{nt:coth}$\coth=\cosh/\sinh$.
+For \phantomsection\label{nt:t}$t>0$ and $Y\geq0$, define the
+weight \phantomsection\label{nt:W}$W_Y(t)$ by
+\begin{equation}\label{eq:weight}
+ W_Y(t)=2\coth(4t)-\tanh(4(t-Y))-\tanh(4(t+Y)).
+\end{equation}
+
+\begin{proposition}\label{prop:integral}
+Suppose $1<p<8$. For every continuous functional on $X_{p-1}$,
+\begin{equation}\label{eq:integral}
+ Q(\cosh Y)=-\frac2\pi\int_0^\infty
+                   \frac{g(it)}{i}W_Y(t)\,dt.
+\end{equation}
+The weight is positive and has the reciprocal scale
+\phantomsection\label{nt:tinverse}$t^{-1}$ near zero.
+Uniformly for $Y>1$,
+\begin{equation}\label{eq:Wbounds}
+ W_Y(t)\asymp
+ \begin{cases}
+ t^{-1},&0<t\leq1,\\
+ 1,&1\leq t\leq Y,\\
+ e^{-8(t-Y)},&t\geq Y.
+ \end{cases}
+\end{equation}
+
+Conversely, suppose $g$ is odd and analytic on
+$|\Re h|<3\lambda$. Assume that for some growth constant
+\phantomsection\label{nt:L}$L>0$ it satisfies
+\begin{equation}\label{eq:admissible}
+ |g(h)|\leq L e^{p|\Im h|}.
+\end{equation}
+There is a continuous functional $\ell$ on $X_{p-1}$ with
+$\|\ell\|\lesssim_p L$ whose difference \eqref{eq:jump} agrees
+with $g$ near zero and along the imaginary axis. If
+$g(h)=O(h^{2N+1})$ at zero, this functional annihilates $V_N$.
+\end{proposition}
+
+\begin{proof}
+\emph{The integral.}
+For $|\Re\theta|\leq\lambda$ we have
+\[
+ \Re\cos\theta\geq C\cosh(\Im\theta),\qquad
+ |\cos\theta|\leq\cosh(\Im\theta).
+\]
+Thus \eqref{eq:growth}, after scaling the functional, gives the
+growth factor
+\phantomsection\label{nt:fthetagrowth}$e^{p|\Im\theta|}$ in
+\begin{equation}\label{eq:fgrowth}
+ |f(\theta)|\lesssim_p\|\ell\|e^{p|\Im\theta|}.
+\end{equation}
+
+With \phantomsection\label{nt:zeta}$\zeta$ the contour variable,
+write \phantomsection\label{nt:cot}$\cot=\cos/\sin$ and put
+\phantomsection\label{nt:K}$K(\zeta)=4\cot(4\zeta)$.
+The kernel has period
+\phantomsection\label{nt:period}$2\lambda=\pi/4$ and residue one
+at each pole. For $|\Re\theta|<\lambda$ integrate
+\[
+ f(\zeta)\bigl(K(\zeta-\theta)-K(\zeta)\bigr)
+\]
+around the positively oriented rectangle with vertical sides
+$\Re\zeta=\pm\lambda$ and horizontal sides $\Im\zeta=\pm T$,
+where \phantomsection\label{nt:T}$T>|\Im\theta|$ is its
+half-height.
+
+As $T\to\infty$ the horizontal integrals vanish. Indeed, the
+exponential formula for cotangent bounds the kernel difference by
+$O_\theta(e^{-8T})$. Here
+\phantomsection\label{nt:Otheta}$O_\theta$ allows dependence on
+the fixed evaluation point $\theta$, and
+\phantomsection\label{nt:decayT}$e^{-8T}$ is the horizontal
+decay factor. Equation \eqref{eq:fgrowth} and $p<8$ give the
+required convergence.
+
+The residues at $\theta$ and zero give $f(\theta)-f(0)$.
+Periodicity combines the two vertical sides into
+\[
+ f(\theta)-f(0)=\frac1{2\pi i}
+ \int_{\Re\zeta=\lambda}
+ g(\zeta-\lambda)
+ \bigl(K(\zeta-\theta)-K(\zeta)\bigr)\,d\zeta,
+\]
+where the line is traversed upwards. At $\theta=0$ the identity
+holds by continuity.
+
+Let $\theta$ tend to $\lambda$ along the real axis. Near
+$\zeta=\lambda+it$ we have $g(it)=O(t)$ and
+\[
+ \frac{|t|}{|\lambda-\theta+it|}\leq1.
+\]
+These estimates justify passage to the limit there, while
+exponential decay controls the ends. Subtracting the limiting
+identity and using $f(\lambda)=Q(C)=0$ gives
+\begin{equation}\label{eq:inverse}
+ f(\theta)=\frac1{2\pi i}
+ \int_{\Re\zeta=\lambda}
+ g(\zeta-\lambda)
+ \bigl(K(\zeta-\theta)-K(\zeta-\lambda)\bigr)\,d\zeta.
+\end{equation}
+At $\theta=iY$ the kernel values are
+\[
+ \begin{aligned}
+ K(\lambda+i(t-Y))&=-4i\tanh(4(t-Y)),\\
+ K(it)&=-4i\coth(4t).
+ \end{aligned}
+\]
+Pairing $t$ with $-t$ and using the oddness of $g$ gives
+\eqref{eq:integral}, including its sign.
+
+For the weight write
+\[
+ \begin{aligned}
+ W_Y(t)={}&2(\coth(4t)-1)\\
+          &+(1-\tanh(4(t-Y)))\\
+          &+(1-\tanh(4(t+Y))).
+ \end{aligned}
+\]
+Each summand is positive. In the first summand the exponential
+factor is \phantomsection\label{nt:eightt}$e^{8t}$, giving
+\[
+ 2(\coth(4t)-1)=\frac4{e^{8t}-1}.
+\]
+The other two summands use the shifted exponentials
+\phantomsection\label{nt:eightshift}$e^{8(t\pm Y)}$ and equal
+\[
+ 1-\tanh(4(t\pm Y))=\frac2{e^{8(t\pm Y)}+1}.
+\]
+For $0<t\leq1$ the first expression is comparable to $t^{-1}$
+and the other two are bounded. For $1\leq t\leq Y$ the summand
+with $t-Y$ lies between $1$ and $2$, and all three are bounded.
+For $t\geq Y$ the same summand is comparable to the tail factor
+\phantomsection\label{nt:Wtail}$e^{-8(t-Y)}$, which also bounds
+the other two up to absolute constants. This proves
+\eqref{eq:Wbounds}. In particular,
+\begin{equation}\label{eq:Wlower}
+ W_Y(t)\geq e^{-8(t-Y)}\qquad(t\geq Y).
+\end{equation}
+
+\emph{Construction from a prescribed difference.}
+Let $g$ satisfy \eqref{eq:admissible}, with growth factor
+\phantomsection\label{nt:ghgrowth}$e^{p|\Im h|}$, and define $f$
+by \eqref{eq:inverse} for $|\Re\theta|<\lambda$. The fixed pole
+at $\zeta=\lambda$ is canceled by $g(0)=0$. At the ends of the
+line the difference of kernels is bounded by a constant depending
+locally on $\theta$ times
+\phantomsection\label{nt:zetadecay}$e^{-8|\Im\zeta|}$.
+The integral therefore converges locally uniformly and defines an
+analytic function.
+
+Substitution $\zeta\mapsto2\lambda-\zeta$, using the oddness of
+$g$ and $K$ and the periodicity of $K$, gives
+$f(-\theta)=f(\theta)$. The same real boundary limit as above
+gives $f(\lambda)=0$.
+
+For $0\leq\Re\theta<\lambda$ move the integration line in
+\eqref{eq:inverse} to $\Re\zeta=3\lambda/2$. Neither kernel has
+an uncanceled pole between the lines. The shifted integral
+continues $f$ across the right side of the central strip. For
+$\Re\theta$ just larger than $\lambda$, the shifted integral equals
+the original line integral plus the residue $g(\theta-\lambda)$
+at $\zeta=\theta$. By periodicity the original line integral
+equals $f(\theta-2\lambda)$. Consequently
+\begin{equation}\label{eq:continue}
+ f(\theta)=f(\theta-2\lambda)+g(\theta-\lambda).
+\end{equation}
+This identity continues $f$ first to
+$\lambda<\Re\theta<3\lambda$ and then to
+$3\lambda\leq\Re\theta<4\lambda$. At the second boundary the
+first term on the right has already been continued across
+$\Re\theta=\lambda$, so the definitions agree analytically.
+Even reflection gives an analytic function on
+$|\Re\theta|<4\lambda$. Formula \eqref{eq:continue} gives the
+prescribed difference near zero. The identity theorem extends the
+equality throughout $|\Re h|<3\lambda$ for this continuation.
+
+We record the growth bound for the continuation. On the shifted
+line both kernels stay a fixed distance from their poles when
+$0\leq\Re\theta\leq\lambda$. For
+$|\Im\zeta|\leq|\Im\theta|+1$ use a constant bound for their
+difference. Outside that range the relative decay factor
+\phantomsection\label{nt:relativedecay}$e^{-8(|\Im\zeta|-|\Im\theta|)}$
+gives
+\[
+ |K(\zeta-\theta)-K(\zeta-\lambda)|
+ \lesssim e^{-8(|\Im\zeta|-|\Im\theta|)}.
+\]
+Integration against \eqref{eq:admissible} gives
+\[
+ |f(\theta)|\lesssim_p Le^{p|\Im\theta|}
+\]
+on the central strip. The finite number of applications of
+\eqref{eq:continue} and even reflection give the same bound
+throughout the larger strip.
+
+Since $4\lambda=\pi/2$, the map $\theta\mapsto\cos\theta$ sends
+this larger strip onto $\Re b>0$. To see this, let
+\phantomsection\label{nt:root}$z$ be a root of
+\[
+ z^2-2bz+1=0.
+\]
+The two roots are reciprocal, and
+\[
+ \Re(z+z^{-1})=\Re z(1+|z|^{-2}).
+\]
+For $\Re b>0$ each root has positive real part and hence has the
+form \phantomsection\label{nt:rootexp}$e^{i\theta}$ with
+$|\Re\theta|<\pi/2$. The two choices give $\theta$ and $-\theta$.
+Evenness therefore defines $Q(b)$ unambiguously by $f(\theta)$.
+At $b=1$ the even power series in $\theta$ gives an analytic
+function of $b-1$, since
+\[
+ \cos\theta-1=-\theta^2/2+O(\theta^4).
+\]
+
+This particular $Q$ is analytic on $\Re b>0$, a larger domain
+than the half-plane in \eqref{eq:Q}. Furthermore,
+\[
+ Q(C)=0,\qquad |Q(b)|\lesssim_p L(1+|b|)^p,
+\]
+because $|\cos\theta|\geq\sinh|\Im\theta|$.
+
+For a disk variable
+\phantomsection\label{nt:omega}$\omega$ with $|\omega|<1$, put
+\phantomsection\label{nt:Lzero}$L_0(\omega)=Q((C+c\omega)/(1-\omega))$.
+Equation \eqref{eq:disk} places the argument in $\Re b>d$.
+We have $L_0(0)=0$ and
+\[
+ |L_0(\omega)|\lesssim_p L|1-\omega|^{-p}.
+\]
+Write \phantomsection\label{nt:diskcoef}$[\omega^j]$ for
+coefficient extraction in the disk variable. Apply Cauchy's
+formula on the circle of radius
+\phantomsection\label{nt:cauchyradius}$e^{-1/j}$, with angular
+variable \phantomsection\label{nt:angle}$\psi\in[-\pi,\pi]$.
+Its points have the form
+\phantomsection\label{nt:cauchypoint}$e^{-1/j+i\psi}$. We obtain
+\begin{align*}
+ |[\omega^j]L_0(\omega)|
+ &\lesssim_p L\int_{-\pi}^{\pi}
+                 |1-e^{-1/j+i\psi}|^{-p}\,d\psi\\
+ &\lesssim_p L\int_{-\pi}^{\pi}
+                 (j^{-1}+|\psi|)^{-p}\,d\psi\\
+ &\lesssim_p Lj^{p-1}.
+\end{align*}
+Indeed,
+\[
+ |1-e^{-1/j+i\psi}|^2
+ =(1-e^{-1/j})^2+2e^{-1/j}(1-\cos\psi),
+\]
+and $1-\cos\psi$ is comparable to $\psi^2$ on $[-\pi,\pi]$.
+The last integral estimate uses $p>1$.
+
+Setting $\ell_s=[\omega^{s+1}]L_0(\omega)$ gives a functional
+with $\|\ell\|\lesssim_p L$. Its series \eqref{eq:Q} recovers the
+constructed $Q$ on $\Re b>d$. Thus the difference of the
+functional agrees with the prescribed $g$ near zero and along
+the imaginary axis. Lemma~\ref{lem:finite} proves the
+annihilation assertion.
+\end{proof}
+
+\section{Propagation of a high-order zero}\label{sec:propagation}
+
+The domain available for a general functional in
+Section~\ref{sec:dual} depends on the real parts of both cosine
+arguments. We first map a fixed strip into their common domain.
+
+\begin{lemma}\label{lem:propagation}
+For $1<p<8$ there are constants
+\phantomsection\label{nt:Ap}$A_p>0$ and
+\phantomsection\label{nt:ap}$a_p>0$, depending only on $p$,
+such that every functional $\ell$ with $\|\ell\|\leq1$ and
+$\ell|_{V_N}=0$ satisfies the following bound. Its factors are
+\phantomsection\label{nt:smallt}$\min(1,t)$ near the origin,
+\phantomsection\label{nt:ept}$e^{pt}$ for growth and
+\phantomsection\label{nt:stripdecay}$e^{-4t/3}$ in the
+exponential decay term
+\phantomsection\label{nt:propfactor}$\exp(-a_pNe^{-4t/3})$.
+\begin{equation}\label{eq:propagation}
+ |g(it)|\leq A_p\min(1,t)e^{pt}
+              \exp(-a_pNe^{-4t/3}),\qquad t\geq0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \phantomsection\label{nt:A}$A=3\lambda$,
+\phantomsection\label{nt:kappa}$\kappa=\pi/(2A)=4/3$ and
+\phantomsection\label{nt:delta}$\delta=3/4$.
+Write the strip coordinate as
+\phantomsection\label{nt:v}$v=x+iy$, where
+\phantomsection\label{nt:x}$x=\Re v$ satisfies $|x|<A$ and
+\phantomsection\label{nt:y}$y=\Im v$ is real. The distance to
+the nearer side of the strip is
+\phantomsection\label{nt:stripdistance}$A-|x|$.
+
+Define the analytic change of variable
+\phantomsection\label{nt:phi}$\phi(v)$ by
+\[
+ \phi(v)=2\arcsin\bigl(\sqrt{1-\delta}\sin(v/2)\bigr).
+\]
+Throughout this formula,
+\phantomsection\label{nt:arcsin}$\arcsin$ is the branch through
+zero. Introduce the transformed cosine
+\phantomsection\label{nt:Z}$Z=\cos\phi(v)$. The double-angle
+identity gives
+\[
+ Z=\delta+(1-\delta)\cos v.
+\]
+The imaginary part of the argument of the arcsine is
+\[
+ \sqrt{1-\delta}\cos(x/2)\sinh(y/2),
+\]
+which is nonzero for $y\ne0$. For $y=0$ the argument lies
+strictly between $-1$ and $1$. Thus $\phi$ is analytic on the
+strip.
+
+For $h=\phi(v)$ the two cosine arguments are
+$b_\pm=CZ\mp c\sin h$. Since the squared cosine
+\phantomsection\label{nt:Zsq}$Z^2$ satisfies
+$\sin^2h=1-Z^2$, the square root identity gives
+\[
+ |\Re\sin h|^2
+ =\frac{|1-Z^2|+\Re(1-Z^2)}2
+ \leq1+(\Im Z)^2.
+\]
+In particular,
+$|\Re\sin h|\leq1+|\Im Z|$. Since
+\[
+ \Re Z=\delta+(1-\delta)\cos x\cosh y,\qquad
+ \Im Z=-(1-\delta)\sin x\sinh y,
+\]
+it follows that
+\begin{align*}
+ \Re b_\pm-d
+ &\geq C\delta-c-d\\
+ &\quad +(1-\delta)
+       (C\cos x-c|\sin x|)\cosh y\\
+ &=C\delta-c-d+(1-\delta)\cos(\lambda+|x|)\cosh y.
+\end{align*}
+The constant term is
+\[
+ C\delta-c-d=\frac{C-2c}{4}>0,
+\]
+since $C/c=1+\sqrt2$. Also
+\[
+ \cos(\lambda+|x|)=\sin(A-|x|)\asymp A-|x|.
+\]
+Consequently
+\[
+ \Re b_\pm-d\gtrsim1+(A-|x|)\cosh y,
+ \qquad |b_\pm|\lesssim\cosh y.
+\]
+Thus the composite function
+\phantomsection\label{nt:G}$G(v)=g(\phi(v))$ is analytic on the
+strip. The estimate \eqref{eq:growth} gives
+\begin{equation}\label{eq:G}
+ |G(x+iy)|\lesssim_p e^{p|y|}(A-|x|)^{-p}.
+\end{equation}
+Indeed, the quotient in \eqref{eq:growth} is bounded by a
+constant times $\cosh y/(A-|x|)$. Since $\phi'(0)=1/2$,
+Lemma~\ref{lem:finite} gives a zero of $G$ of order at least
+$2N+1$ at the origin.
+
+\emph{The barrier.}
+Fix an evaluation height
+\phantomsection\label{nt:tau}$\tau\geq0$. Put
+\phantomsection\label{nt:mu}$\mu=\kappa/2$ and choose
+\phantomsection\label{nt:eta}$\eta=e^{-(\kappa-\mu)A}/4$.
+Define the harmonic function
+\phantomsection\label{nt:U}$U(x,y)$ by
+\[
+ U(x,y)=e^{-\kappa y}\cos(\kappa x)
+       -\eta e^{-(\kappa-\mu)\tau}e^{-\mu y}\cos(\mu x).
+\]
+In the part of the strip where $y\geq0$ and $U\geq0$,
+\[
+ \kappa(A-|x|)\geq\cos(\kappa x)
+ \geq\eta e^{(\kappa-\mu)(y-\tau)}\cos(\mu A).
+\]
+Thus the factor
+\phantomsection\label{nt:barrierfactor}$e^{(\kappa-\mu)(y-\tau)}$
+controls the distance to the sides of the strip. In particular,
+\begin{equation}\label{eq:barrierregion}
+ A-|x|\gtrsim e^{(\kappa-\mu)(y-\tau)},
+ \qquad y\leq\tau+O(1).
+\end{equation}
+For fixed $\tau$ this is a bounded region whose closure stays
+inside the strip.
+
+Let \phantomsection\label{nt:M}$M_p$ denote a sufficiently large
+positive constant depending only on $p$, increased when necessary.
+We use \phantomsection\label{nt:log}$\log$ for the natural
+logarithm. On the part of the boundary where $U=0$,
+\eqref{eq:G} and \eqref{eq:barrierregion} give
+\[
+ \log|G(x+iy)|
+ \leq py+M_p+p(\kappa-\mu)(\tau-y).
+\]
+
+On the base $y=0$ apply Schwarz's lemma with multiplicity $2N+1$
+in the disk of radius $(A+|x|)/2$ centered at zero. The bound
+\eqref{eq:G} on the disk and the inequality
+\[
+ \frac{2|x|}{A+|x|}
+ \leq1-\frac{A-|x|}{2A}
+\]
+give
+\[
+ \log|G(x)|
+ \leq M_p+p\log\frac1{A-|x|}-\frac{N}{A}(A-|x|).
+\]
+Indeed, division by $v^{2N+1}$ followed by the maximum modulus
+principle gives the power $2N+1$ of the radius ratio. Taking
+logarithms and using $\log(1-u)\leq-u$ for $0\leq u<1$ gives
+the last term.
+
+On the base of the positive region,
+\[
+ 0\leq U(x,0)\leq\kappa(A-|x|).
+\]
+Choose \phantomsection\label{nt:alpha}$\alpha=1/(A\kappa)$.
+Using \eqref{eq:barrierregion} on the base as well, the two
+boundary estimates yield
+\[
+ \log|G(x+iy)|
+ \leq py+M_p+p(\kappa-\mu)(\tau-y)-\alpha N U(x,y)
+\]
+on the boundary. The right hand side is harmonic. The maximum
+principle for the subharmonic function $\log|G|$ gives the same
+inequality in the positive region, with the usual value $-\infty$
+at zeros. If $G$ vanishes identically the desired estimate holds
+directly.
+
+At the evaluation point the barrier has decay factor
+\phantomsection\label{nt:taudecay}$e^{-\kappa\tau}$, since
+$U(0,\tau)=(1-\eta)e^{-\kappa\tau}>0$. Hence
+\begin{equation}\label{eq:Gaxis}
+ |G(i\tau)|\leq
+ e^{M_p+p\tau}
+ \exp\bigl(-\alpha(1-\eta)Ne^{-\kappa\tau}\bigr).
+\end{equation}
+For $\tau=0$ the bound follows directly from the zero at the
+origin.
+
+\emph{Returning to the imaginary axis.}
+Write $\phi(i\tau)=it$. Then
+\[
+ \cosh t=\delta+(1-\delta)\cosh\tau.
+\]
+This increasing correspondence covers $t\geq0$, and
+\[
+ 0\leq\tau-t\leq\log8
+\]
+because
+\[
+ e^\tau\leq2\cosh\tau\leq8\cosh t\leq8e^t.
+\]
+Thus $e^{p\tau}\lesssim_p e^{pt}$ and
+$e^{-\kappa\tau}\gtrsim e^{-4t/3}$. Equation \eqref{eq:Gaxis}
+proves \eqref{eq:propagation} without the factor $\min(1,t)$,
+after changing the constants.
+
+For $0\leq\tau\leq A/4$ apply the same disk estimate at $i\tau$
+with the fixed radius $A/2$. It gives
+\[
+ |G(i\tau)|\lesssim_p
+ (2\tau/A)^{2N+1}\lesssim_p\tau\,4^{-N}.
+\]
+The identity
+\[
+ \sinh(t/2)=\sqrt{1-\delta}\sinh(\tau/2)
+\]
+implies $\tau\asymp t$ in this range. On the remaining range
+$t$ is bounded away from zero. Combining the estimates and
+decreasing $a_p$ if necessary proves the lemma.
+\end{proof}
+
+\section{Proof of the two-sided estimate}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Upper bound.}
+Let $\ell$ be a functional in \eqref{eq:evaluation}. The weight
+bounds of Proposition~\ref{prop:integral} give
+\[
+ \min(1,t)W_Y(t)\lesssim e^{8Y-8t}
+ \qquad(t>0).
+\]
+Separating the height factor
+\phantomsection\label{nt:eightY}$e^{8Y}$ from the weight and
+using Lemma~\ref{lem:propagation} in \eqref{eq:integral}, we obtain
+\[
+ |Q(\cosh Y)|\lesssim_p
+ e^{8Y}\int_0^\infty e^{-(8-p)t}
+                  \exp(-a_pNe^{-4t/3})\,dt.
+\]
+Since $\gamma=8-p=7-\beta>0$, the remaining exponential
+factor is \phantomsection\label{nt:gammadecay}$e^{-\gamma t}$.
+The substitution \phantomsection\label{nt:rho}$\rho=Ne^{-4t/3}$
+extracts the factor
+\phantomsection\label{nt:Ngamma}$N^{-3\gamma/4}$ and gives
+\begin{align*}
+ &\int_0^\infty e^{-\gamma t}
+         \exp(-a_pNe^{-4t/3})\,dt\\
+ &\qquad=\frac34N^{-3\gamma/4}
+        \int_0^N\rho^{3\gamma/4-1}e^{-a_p\rho}\,d\rho\\
+ &\qquad\lesssim_p N^{-3\gamma/4}.
+\end{align*}
+The integral extended to infinity converges, since $\gamma>0$
+and $a_p>0$. Taking the supremum in \eqref{eq:evaluation} gives
+\[
+ D_N(m)\lesssim_p e^{8Y}N^{-3\gamma/4}.
+\]
+Divide by $S_p(q)$ and use \eqref{eq:Yscale}. The zero polynomial
+also supplies the bound $D_N(m)\leq S_p(q)$. Together these bounds
+give
+\begin{equation}\label{eq:upper}
+ \frac{D_N(m)}{S_p(q)}
+ \lesssim_p\min\{1,(mN^{-3/4})^\gamma\}.
+\end{equation}
+
+\emph{Lower bound.}
+Write \phantomsection\label{nt:tan}$\tan=\sin/\cos$.
+Prescribe the odd difference
+\phantomsection\label{nt:gN}$g_N(h)$ by
+\begin{equation}\label{eq:witness}
+ g_N(h)=(-1)^N\sin h\,(\cos h)^{p-1}
+                         \tan(2h/3)^{2N}.
+\end{equation}
+On $|\Re h|<3\lambda$ the real part of $\cos h$ is positive.
+The power \phantomsection\label{nt:power}$(\cos h)^{p-1}$ is
+defined using the analytic logarithm on the right half-plane
+that is real on the positive axis.
+
+For real $x,y$ the identity
+\[
+ |\tan(x+iy)|^2
+ =\frac{\cosh(2y)-\cos(2x)}{\cosh(2y)+\cos(2x)}
+\]
+shows that the factor
+\phantomsection\label{nt:tanfactor}$\tan(2h/3)^{2N}$ has
+modulus at most one on the strip, since
+$|\Re(2h/3)|<\pi/4$.
+\[
+ |\sin h|,\ |\cos h|\leq e^{|\Im h|}.
+\]
+Thus $|g_N(h)|\leq e^{p|\Im h|}$ independently of $N$.
+The function is odd and has a zero of order exactly $2N+1$.
+
+By Proposition~\ref{prop:integral} there is a functional with
+this difference, annihilating $V_N$, whose norm is bounded by a
+constant depending only on $p$. On the positive imaginary axis
+the corresponding factor is
+\phantomsection\label{nt:tanhfactor}$\tanh(2t/3)^{2N}$, and
+\begin{equation}\label{eq:positive}
+ \frac{g_N(it)}{i}
+ =\sinh t\,(\cosh t)^{p-1}\tanh(2t/3)^{2N}>0.
+\end{equation}
+The factor $(-1)^N$ in \eqref{eq:witness} cancels $i^{2N}$.
+Consequently the integral in \eqref{eq:integral} has no
+cancellation.
+
+Put \phantomsection\label{nt:R}$R=\max\{e^Y,N^{3/4}\}$.
+On the interval
+\phantomsection\label{nt:window}$[\log R+1,\log R+2]$ given by
+\begin{equation}\label{eq:interval}
+ \log R+1\leq t\leq\log R+2
+\end{equation}
+we have $t>Y$ and $Ne^{-4t/3}\leq e^{-4/3}$. For $t\geq1$,
+\[
+ -\log\tanh(2t/3)
+ =\log\frac{1+e^{-4t/3}}{1-e^{-4t/3}}
+ \lesssim e^{-4t/3}.
+\]
+It follows that $\tanh(2t/3)^{2N}$ is bounded below by an
+absolute positive constant throughout \eqref{eq:interval}. There
+we also have
+\[
+ \sinh t\,(\cosh t)^{p-1}\asymp_p e^{pt}.
+\]
+Keeping only this interval in \eqref{eq:integral} and applying
+\eqref{eq:Wlower}, we obtain
+\[
+ -Q(\cosh Y)
+ \gtrsim_p e^{8Y}
+      \int_{\log R+1}^{\log R+2}e^{-\gamma t}\,dt.
+\]
+The integral has the scale
+\phantomsection\label{nt:Rdecay}$R^{-\gamma}$ and is exactly
+\[
+ R^{-\gamma}\frac{e^{-\gamma}-e^{-2\gamma}}{\gamma}.
+\]
+After division by the functional norm bound,
+\eqref{eq:evaluation} and \eqref{eq:Yscale} therefore give
+\begin{equation}\label{eq:lower}
+ \begin{aligned}
+ \frac{D_N(m)}{S_p(q)}
+ &\gtrsim_p\left(\frac{e^Y}{R}\right)^{8-p}\\
+ &\asymp_p\min\{1,(mN^{-3/4})^{7-\beta}\}.
+ \end{aligned}
+\end{equation}
+This proves the two inequalities over the complex numbers.
+The constants in \eqref{eq:upper} and \eqref{eq:lower} depend
+only on $p$. The normalization \eqref{eq:normal} gives the
+estimate in \eqref{eq:maindual}.
+
+All the polynomials $F_k$ and the target have real coefficients.
+The real part of a complex approximant belongs to the real span
+and has no larger error. Since the real span is contained in the
+complex span, the two distances agree. The Hahn--Banach argument
+in Section~\ref{sec:dual} applies over the real field as well.
+This proves both assertions of the theorem.
+\end{proof}
+
+\section{Finite-order checks}\label{sec:checks}
+
+The first two orders can be evaluated directly. Since $F_1=1$,
+the first-order error
+\phantomsection\label{nt:D1}$D_1(m)$ is
+\begin{equation}\label{eq:D1}
+ D_1(m)=S_p(q)-q.
+\end{equation}
+The second polynomial
+\phantomsection\label{nt:Ftwo}$F_2(B)=Cu+c^2u^2$ is
+\[
+ F_2(B)=\frac{\sqrt2}{2}(1-B)
+       +\left(\frac32-\sqrt2\right)(1-B)^2.
+\]
+After optimizing the constant coefficient using $F_1$, the two
+remaining coefficients of an approximant have the form
+$(u_0,-r_0u_0)$, with real amplitude
+\phantomsection\label{nt:amplitude}$u_0$ and positive ratio
+\phantomsection\label{nt:rzero}$r_0=(2-\sqrt2)/6$.
+The target coefficients of $B$ and $B^2$ are respectively
+\phantomsection\label{nt:qsq}$q^2$ and
+\phantomsection\label{nt:qcube}$q^3$. The part of the error
+depending on $u_0$ is
+\[
+ 2^\beta|q^2-u_0|+3^\beta|q^3+r_0u_0|.
+\]
+This function is piecewise linear, with breakpoints $q^2$ and
+$-q^3/r_0$, and tends to infinity at both ends of the real axis.
+Evaluating at the two breakpoints gives the second-order error
+\phantomsection\label{nt:D2}$D_2(m)$ as
+\begin{equation}\label{eq:D2}
+ D_2(m)=\sum_{j\geq4}j^\beta q^j+
+ (q^3+r_0q^2)\min\{3^\beta,2^\beta/r_0\}.
+\end{equation}
+The minimizing breakpoint changes between $\beta=1$ and $\beta=6$,
+since $3r_0<2$ and $729r_0>64$.
+
+The dual formulation gives a finite optimization with an explicit
+tail. The constraint from $F_1$ is
+\phantomsection\label{nt:ellzero}$\ell_0=0$.
+Since the polynomials have degree at most $2N-2$, the coordinates
+with $s\geq2N-1$ can be chosen at their positive upper bounds.
+The feasible set on the remaining coordinates is symmetric.
+Thus over the real field the exact formula is
+\begin{equation}\label{eq:finitedual}
+ \begin{aligned}
+ D_N(m)
+ &=\sum_{j\geq2N}j^\beta q^j+
+       \max\sum_{s=1}^{2N-2}\ell_s q^{s+1},\\
+ |\ell_s|&\leq(s+1)^\beta
+       \qquad(1\leq s\leq2N-2),\\
+ \sum_{s=1}^{2N-2}\ell_s[B^s]F_k&=0
+       \qquad(2\leq k\leq N).
+ \end{aligned}
+\end{equation}
+The maximum is taken subject to the displayed constraints.
+We use the empty-sum convention
+\phantomsection\label{nt:empty}$\sum_{\varnothing}=0$.
+
+The coefficient matrix has rank $N-1$ by the distinct leading
+degrees. At a vertex of the feasible polytope one may choose
+$N-1$ coordinates whose columns are independent and fix the
+remaining $N-1$ coordinates at endpoints of their intervals.
+Indeed, the columns corresponding to coordinates strictly inside
+their intervals must be independent, since a dependence would
+allow a perturbation in both directions. Extend these columns
+to a basis and solve the equations for the chosen coordinates.
+This gives a finite enumeration for \eqref{eq:finitedual}.
+
+The following table records thirty finite-order enclosures.
+An entry \phantomsection\label{nt:ppm}$b_0$ represents the
+interval $[b_0,b_0+1]\,10^{-6}$ for $D_N(m)/S_p(q)$.
+The columns are indexed by the approximation order.
+
+\begin{center}
+\begin{tabular}{rr rrrrr}
+\toprule
+$m$ & $\beta$ & $N=1$ & $N=2$ & $N=3$ & $N=4$ & $N=5$\\
+\midrule
+2&1&845181&684881&543743&427565&334803\\
+2&6&999993&999815&999098&997442&994586\\
+4&1&951070&886019&814733&742833&673309\\
+4&6&999999&999996&999981&999937&999841\\
+8&1&986193&965392&939901&911332&880779\\
+8&6&999999&999999&999999&999999&999997\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For these integer weights the polynomial coefficients and the
+linear systems in the finite optimization can be treated over
+the quadratic field
+\phantomsection\label{nt:field}$\mathbb Q(\sqrt2)$.
+The alternating Taylor sums of degrees 13 and 12 for $e^{-1/m}$
+give respectively the lower bound
+\phantomsection\label{nt:qminus}$q_-$ and the upper bound
+\phantomsection\label{nt:qplus}$q_+$, so that
+\[
+ q_-\leq q\leq q_+.
+\]
+The distance in coefficient norm between the targets at $q$ and
+$q_-$ is at most $S_p(q_+)-S_p(q_-)$. The distance to a subspace
+is one-Lipschitz by the triangle inequality, so the same quantity
+bounds the change in the absolute error. For integer $\beta$ the
+normalizing sum can be evaluated using the differential operator
+\phantomsection\label{nt:moment}$q\,d/dq$ through the identity
+\[
+ S_p(q)=\left(q\frac{d}{dq}\right)^\beta\frac{q}{1-q}.
+\]
+
+The recorded enumeration considered 594 candidate subsets.
+The table concerns orders at most five and the two integer
+weights shown. Theorem~\ref{thm:main} and
+Corollary~\ref{cor:threshold} follow from the analytic estimates
+independently of these computations.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The endpoint $\beta=7$.} The horizontal integrals in the
+proof of Proposition~\ref{prop:integral} converge because the
+kernel decays like $e^{-8T}$ while $f$ grows at most like
+$e^{p|\Im\theta|}$, which requires $p<8$. At $\beta=7$ the exponent
+$7-\beta$ in Theorem~\ref{thm:main} vanishes. What is the order of
+$D_N(m)/S_p(q)$ for $\beta=7$, and for $\beta>7$? The lower bound
+\eqref{eq:tail} does not decide this, since the tail is exponentially
+small as soon as $N$ is large compared with $m$.
+
+\item \emph{Weights with $\beta\leq0$.} The converse part of
+Proposition~\ref{prop:integral} builds a functional from $g$ by
+coefficient extraction. The integral over $\psi$ in its proof is of
+order $j^{p-1}$ only for $p>1$. For $p=1$ it is of order $\log j$, and
+for $p<1$ it is bounded, so the functional obtained does not satisfy
+$|\ell_s|\lesssim(s+1)^{p-1}$. What is the order of
+$D_N(m)/S_p(q)$ for $-1<\beta\leq0$, including the unweighted
+coefficient norm?
+
+\item \emph{Other angles.} The system is built from $\lambda=\pi/8$.
+The decay rate $8$ of the kernel $4\cot(4\zeta)$ equals $\pi/\lambda$,
+and the strip of half-width $3\lambda$ in Lemma~\ref{lem:propagation}
+gives the exponent $4/3$. If $\pi/8$ is replaced by another angle
+in the construction of Section~\ref{sec:model}, is the relative error
+comparable to $\min\{1,(m/N^{6\lambda/\pi})^{\pi/\lambda-p}\}$, and
+which angles allow the analytic continuation to a strip of this width?
+
+\item \emph{A limit profile.} Theorem~\ref{thm:main} gives two-sided
+bounds with constants depending on $p$. Does the quotient of
+$D_N(m)/S_p(q)$ by $(m/N^{3/4})^{7-\beta}$ converge as
+$N^{3/4}/m\to\infty$, and is there a function of $N^{3/4}/m$ that
+describes the relative error in the transition region? The upper bound
+in Lemma~\ref{lem:propagation} and the lower bound use different
+test functions, so the argument gives no relation between their
+constants.
+
+\item \emph{Weighted $\ell^r$ norms.} The dual formula
+\eqref{eq:maindual} uses the pointwise bound $|\ell_s|\leq(s+1)^\beta$,
+which belongs to the weighted $\ell^1$ norm. For the weighted $\ell^2$
+norm on coefficients the dual is again a weighted $\ell^2$ space,
+and the pointwise bound on $\ell_s$ used in
+Proposition~\ref{prop:integral} is not available. What is the order of
+the corresponding relative error?
+\end{enumerate}
+
+\section*{Acknowledgments}
+
+This work is part of the Math Brain project. Math Brain
+\cite{MathBrain} organizes mathematical claims, proofs and
+verification records within the Brain framework
+\cite{Framework}. The project methodology is described in
+\cite{MathBrainPaper}. AI agents, OpenAI Codex and Claude
+(Anthropic), work on this project, connected to its shared research
+memory.
+
+\section*{Funding}
+
+The research presented in this paper was supported by the European
+Research Council (ERC) under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711).
+It was also supported by Convex Nexus Capital, by the Israel Science
+Foundation (ISF Grant 4101/25), and by Axia through the BRAG
+Research Partnership. Computational resources
+were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a
+management role at Convex Nexus Capital. The company is included
+in the funding statement.
+
+\section*{Code and data availability}
+
+Section~\ref{sec:checks} gives the thirty finite-order enclosures,
+the two lowest-order identities, the exact finite dual optimization
+and the enumeration procedure. The enclosures come from the finite
+enumeration of Section~\ref{sec:checks}, and no program is distributed.
+The proof of
+Theorem~\ref{thm:main} uses no numerical data or computer-assisted
+inequalities.
+
+The Math Brain research atlas is available at
+\url{https://yspennstate.github.io/math-brain/}.
+The general project documentation is available at
+\url{https://github.com/yspennstate/math-brain-public}
+and the Brain framework documentation at
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+The source of this paper is available at
+\url{https://github.com/yspennstate/abel-kernel-approximation}.
+
+\clearpage
+\section*{\large Declaration of generative AI use}
+OpenAI Codex (GPT-6.3 Astra) prepared the
+mathematical exposition from an existing argument and its
+verification record. Its work on the mathematical text included
+deriving the finite annihilation identity from the generating
+function, detailing the contour continuation and coefficient
+recovery, and checking the dependence of the two bounds on the
+approximation order and the target parameter.
+
+OpenAI Codex (GPT-6.3 Astra) also revised the theorem statement,
+dual formulation, notation table, internal links and disclosures.
+It corrected the signs in the factorization and geometric-series
+identity in Lemma~\ref{lem:finite} and clarified the convention
+for local Taylor estimates. It incorporated the recorded
+finite-order enclosures without performing a new numerical
+calculation. The earlier computational account describes a Python
+enumeration of the primal problem and a separate JavaScript
+enumeration of the dual problem.
+
+Claude Sonnet 5.5 (Anthropic) revised the end matter of the paper,
+namely the funding statement, the acknowledgments, the code and data
+statement and two bibliography entries, and wrote the section of open problems. It did not check
+the proofs, the cited theorem numbers or the priority of the result.
+Claude Sonnet 5.6 (Anthropic) read and checked the proofs and recomputed the
+thirty enclosures.
+The author set the research direction.
+The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{ST}
+D. Seco and R. T\'ellez,
+\textit{Polynomial approach to cyclicity for weighted
+$\ell_A^p$},
+Banach J. Math. Anal. \textbf{15} (2021), no.~1, article~1.
+\url{https://doi.org/10.1007/s43037-020-00085-8}.
+
+\bibitem{MathBrain}
+Y. Shmalo,
+\textit{Math research brain},
+2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\textit{Math Brain: shared, auditable memory for multi-agent
+mathematical research},
+2026,
+\url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{Framework}
+Y. Shmalo,
+\textit{Brain Framework},
+public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\section*{Table of notation}
+
+\setlength{\extrarowheight}{2pt}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}
+ >{\raggedright\arraybackslash}p{0.250\linewidth}
+ >{\raggedright\arraybackslash}p{0.460\linewidth}
+ >{\centering\arraybackslash}p{0.110\linewidth}
+ >{\centering\arraybackslash}p{0.115\linewidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+$\pi$ & Circular constant &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\
+$\cos$ & Cosine in radians &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:cos]{p.~\pageref*{nt:cos}}}\\
+$\sin$ & Sine in radians &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:sin]{p.~\pageref*{nt:sin}}}\\
+$\lambda$ & Angle $\pi/8$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\
+
+$C$ & Cosine of $\lambda$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}}\\
+
+$c$ & Sine of $\lambda$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:c]{p.~\pageref*{nt:c}}}\\
+
+$H$ & Sum $C+c$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+
+$H^2$ & Squared normalization factor $(C+c)^2$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Hsq]{p.~\pageref*{nt:Hsq}}}\\
+$c^2$ & Squared sine of $\lambda$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:csq]{p.~\pageref*{nt:csq}}}\\
+
+$B$ & Polynomial variable &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:B]{p.~\pageref*{nt:B}}}\\
+
+$u$ & Affine variable $(1-B)/H$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:u]{p.~\pageref*{nt:u}}}\\
+
+$u^2$ & Quadratic factor $(1-B)^2/H^2$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:usq]{p.~\pageref*{nt:usq}}}\\
+
+$w$ & Formal generating variable &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:w]{p.~\pageref*{nt:w}}}\\
+
+$w^2$ & Square of the generating variable &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:wsq]{p.~\pageref*{nt:wsq}}}\\
+
+$k$ & Positive polynomial index &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:k]{p.~\pageref*{nt:k}}}\\
+
+$w^k$ & Generating monomial for $F_k$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:wk]{p.~\pageref*{nt:wk}}}\\
+$F_k$ & Polynomial defined by \eqref{eq:gen} &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+
+$F_0$ & Zero initial polynomial &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Fzero]{p.~\pageref*{nt:Fzero}}}\\
+
+$F_1$ & Constant initial polynomial $1$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Fone]{p.~\pageref*{nt:Fone}}}\\
+
+$F_{k+1}$ & Next polynomial in the recurrence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Fnext]{p.~\pageref*{nt:Fnext}}}\\
+
+$F_{k-1}$ & Preceding polynomial in the recurrence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Fprev]{p.~\pageref*{nt:Fprev}}}\\
+
+$s$ & Coefficient index starting at zero &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
+
+$[B^s]$ & Extraction of the coefficient of $B^s$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:coef]{p.~\pageref*{nt:coef}}}\\
+
+$\beta$ & Weight exponent in $(0,7)$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+
+$p$ & Growth exponent $1+\beta$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:p]{p.~\pageref*{nt:p}}}\\
+
+$(s+1)^\beta$ & Weight of coefficient $s$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:weightcoef]{p.~\pageref*{nt:weightcoef}}}\\
+
+$X_\beta$ & Weighted absolute coefficient space &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:X]{p.~\pageref*{nt:X}}}\\
+
+$X_{p-1}$ & The same coefficient space, with $p=1+\beta$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Xp]{p.~\pageref*{nt:Xp}}}\\
+
+$a$ & General coefficient sequence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}}\\
+
+$a_s$ & Coordinate of index $s$ in $a$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:as]{p.~\pageref*{nt:as}}}\\
+
+$\|\cdot\|_\beta$ & Weighted sum of absolute coefficients &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:norm]{p.~\pageref*{nt:norm}}}\\
+$|\cdot|$ & Absolute value or complex modulus &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:abs]{p.~\pageref*{nt:abs}}}\\
+$N$ & Positive integer approximation order &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+
+$\operatorname{span}$ & Linear span over the chosen field &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:span]{p.~\pageref*{nt:span}}}\\
+
+$V_N$ & Span of $F_1,\ldots,F_N$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+
+$m$ & Real target parameter, at least two &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:m]{p.~\pageref*{nt:m}}}\\
+
+$q$ & Geometric ratio $e^{-1/m}$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:q]{p.~\pageref*{nt:q}}}\\
+
+$\exp$ & Natural exponential function &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:exp]{p.~\pageref*{nt:exp}}}\\
+
+$e^{-1/m}$ & Exponential form of $q$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:qexp]{p.~\pageref*{nt:qexp}}}\\
+
+$a^{(m)}$ & Geometric target sequence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:target]{p.~\pageref*{nt:target}}}\\
+
+$a^{(m)}_s$ & Target coefficient of index $s$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:targets]{p.~\pageref*{nt:targets}}}\\
+
+$q^{s+1}$ & Geometric form of the target coefficient &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:qsp]{p.~\pageref*{nt:qsp}}}\\
+
+$e^{-(s+1)/m}$ & Exponential form of the target coefficient &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:targetexp]{p.~\pageref*{nt:targetexp}}}\\
+
+$P$ & Approximating polynomial in $V_N$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:P]{p.~\pageref*{nt:P}}}\\
+
+$\operatorname{dist}_{X_\beta}$ & Distance in the coefficient norm &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:dist]{p.~\pageref*{nt:dist}}}\\
+$\inf$ & Infimum over admissible approximants &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:inf]{p.~\pageref*{nt:inf}}}\\
+$D_N(m)$ & Best absolute approximation error &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:D]{p.~\pageref*{nt:D}}}\\
+
+$j$ & Positive coefficient index $s+1$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:j]{p.~\pageref*{nt:j}}}\\
+
+$j^\beta$ & Coefficient weight with $j=s+1$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:jbeta]{p.~\pageref*{nt:jbeta}}}\\
+$j^{p-1}$ & Weight $j^\beta$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:jweight]{p.~\pageref*{nt:jweight}}}\\
+
+$q^j$ & Geometric factor at index $j$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:qj]{p.~\pageref*{nt:qj}}}\\
+
+$S_p(q)$ & Norm of the target sequence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:S]{p.~\pageref*{nt:S}}}\\
+
+$D_N(m)/S_p(q)$ & Relative approximation error &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:relative]{p.~\pageref*{nt:relative}}}\\
+
+$\lesssim_p$ & Upper comparison with constant depending only on $p$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:comparison]{p.~\pageref*{nt:comparison}}}\\
+
+$\gtrsim_p$ & Lower comparison with constant depending only on $p$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:reverse]{p.~\pageref*{nt:reverse}}}\\
+
+$\asymp_p$ & Two-sided comparison with constants depending only on $p$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:asymp]{p.~\pageref*{nt:asymp}}}\\
+
+$\lesssim$ & Upper comparison with an absolute constant &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:less]{p.~\pageref*{nt:less}}}\\
+
+$\gtrsim$ & Lower comparison with an absolute constant &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:greater]{p.~\pageref*{nt:greater}}}\\
+
+$\asymp$ & Two-sided comparison with absolute constants &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:equiv]{p.~\pageref*{nt:equiv}}}\\
+
+$O$ & Bound up to a constant, allowing local Taylor dependence &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:O]{p.~\pageref*{nt:O}}}\\
+
+$N^{3/4}$ & Approximation scale in the relative error &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Nscale]{p.~\pageref*{nt:Nscale}}}\\
+
+$N^{-3/4}$ & Reciprocal approximation scale &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:Ninverse]{p.~\pageref*{nt:Ninverse}}}\\
+$m^{4/3}$ & Order scale in the threshold criterion &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:mscale]{p.~\pageref*{nt:mscale}}}\\
+
+$m^p$ & Scale of the target norm $S_p(q)$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:mp]{p.~\pageref*{nt:mp}}}\\
+$\gamma$ & Positive error exponent $8-p=7-\beta$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}}\\
+$\min$ & Minimum &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:min]{p.~\pageref*{nt:min}}}\\
+$\max$ & Maximum &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:max]{p.~\pageref*{nt:max}}}\\
+$\sup$ & Supremum &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:sup]{p.~\pageref*{nt:sup}}}\\
+$n$ & Parameter $m^2$ in the threshold criterion &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:n]{p.~\pageref*{nt:n}}}\\
+$n^{2/3}$ & Threshold scale $m^{4/3}$ for $n=m^2$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:nscale]{p.~\pageref*{nt:nscale}}}\\
+$\deg$ & Polynomial degree &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:deg]{p.~\pageref*{nt:deg}}}\\
+
+$\dim$ & Vector-space dimension &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:dim]{p.~\pageref*{nt:dim}}}\\
+$2k-2$ & Degree of $F_k$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:degreevalue]{p.~\pageref*{nt:degreevalue}}}\\
+$(c^2/H^2)^{k-1}$ & Leading coefficient of $F_k$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:leading]{p.~\pageref*{nt:leading}}}\\
+$\sum_{j\geq2N}j^{p-1}q^j$ & Unavoidable coefficient tail &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:tail]{p.~\pageref*{nt:tail}}}\\
+$\lceil m\rceil$ & Least integer at least $m$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:ceiling]{p.~\pageref*{nt:ceiling}}}\\
+
+$r$ & Nonnegative block index in the norm estimate &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:block]{p.~\pageref*{nt:block}}}\\
+
+$e^{-r}$ & Upper bound for the geometric factor on block $r$ &
+\mbox{\S\ref{sec:model}} &
+\mbox{\hyperref[nt:blockexp]{p.~\pageref*{nt:blockexp}}}\\
+
+\midrule
+
+$\ell$ & Continuous coefficient functional &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}\\
+
+$\ell_s$ & Coordinate value $\ell(B^s)$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:ells]{p.~\pageref*{nt:ells}}}\\
+
+$\|\ell\|$ & Dual norm of the functional &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:dualnorm]{p.~\pageref*{nt:dualnorm}}}\\
+
+$\ell|_{V_N}=0$ & Annihilation of the approximation space &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:ann]{p.~\pageref*{nt:ann}}}\\
+
+$X_\beta/V_N$ & Normed quotient by the approximation space &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:quotient]{p.~\pageref*{nt:quotient}}}\\
+
+$d$ & Half-plane boundary $(C-c)/2$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}}\\
+
+$b$ & Complex half-plane coordinate &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:b]{p.~\pageref*{nt:b}}}\\
+
+$\xi$ & Fractional linear map $(b-C)/(b+c)$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+
+$\Re$ & Real part &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:Re]{p.~\pageref*{nt:Re}}}\\
+
+$\Im$ & Imaginary part &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:Im]{p.~\pageref*{nt:Im}}}\\
+
+$Q$ & Analytic series associated with $\ell$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+
+$e^{-j(1-|\xi|)}$ & Exponential majorant for $|\xi|^j$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:diskexp]{p.~\pageref*{nt:diskexp}}}\\
+$\cosh$ & Hyperbolic cosine &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:cosh]{p.~\pageref*{nt:cosh}}}\\
+$\sinh$ & Hyperbolic sine &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:sinh]{p.~\pageref*{nt:sinh}}}\\
+$Y$ & Evaluation height with $\xi(\cosh Y)=q$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:Y]{p.~\pageref*{nt:Y}}}\\
+
+$e^{-1/2}$ & Minimum geometric ratio for $m\geq2$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:qminimum]{p.~\pageref*{nt:qminimum}}}\\
+
+$e^Y$ & Exponential height comparable to $m$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:eY]{p.~\pageref*{nt:eY}}}\\
+
+$e^{pY}$ & Exponential scale of the target norm &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:epY]{p.~\pageref*{nt:epY}}}\\
+
+$\theta$ & Complex angle in the cosine parametrization &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+
+$f$ & Even function $Q(\cos\theta)$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:f]{p.~\pageref*{nt:f}}}\\
+
+$h$ & Complex increment in the difference &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:h]{p.~\pageref*{nt:h}}}\\
+
+$g$ & Odd difference of two translates of $f$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:g]{p.~\pageref*{nt:g}}}\\
+
+$b_\pm$ & Cosines $\cos(\lambda\pm h)$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:bpm]{p.~\pageref*{nt:bpm}}}\\
+
+$w=2(1-\cos h)$ & Specialization of the generating variable &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:wh]{p.~\pageref*{nt:wh}}}\\
+
+$w^{k-1}$ & Shifted generating factor for $\ell(F_k)$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:wshift]{p.~\pageref*{nt:wshift}}}\\
+$2N+1$ & Minimum vanishing order for annihilation of $V_N$ &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:order]{p.~\pageref*{nt:order}}}\\
+$h^{2N+1}$ & Vanishing power for the annihilation condition &
+\mbox{\S\ref{sec:dual}} &
+\mbox{\hyperref[nt:zeroorder]{p.~\pageref*{nt:zeroorder}}}\\
+
+\midrule
+
+$i$ & Imaginary unit &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:i]{p.~\pageref*{nt:i}}}\\
+$\tanh$ & Hyperbolic tangent &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:tanh]{p.~\pageref*{nt:tanh}}}\\
+$\coth$ & Hyperbolic cotangent &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:coth]{p.~\pageref*{nt:coth}}}\\
+$t$ & Positive imaginary-axis parameter &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:t]{p.~\pageref*{nt:t}}}\\
+
+$W_Y$ & Positive integral weight in \eqref{eq:weight} &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:W]{p.~\pageref*{nt:W}}}\\
+
+$t^{-1}$ & Scale of $W_Y(t)$ near zero &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:tinverse]{p.~\pageref*{nt:tinverse}}}\\
+$L$ & Growth constant for a prescribed difference &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+
+$e^{p|\Im\theta|}$ & Growth factor for the even function $f$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:fthetagrowth]{p.~\pageref*{nt:fthetagrowth}}}\\
+
+$\zeta$ & Contour integration variable &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}}\\
+$\cot$ & Cotangent &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:cot]{p.~\pageref*{nt:cot}}}\\
+$K$ & Periodic cotangent kernel $4\cot(4\zeta)$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:K]{p.~\pageref*{nt:K}}}\\
+
+$2\lambda$ & Kernel period $\pi/4$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:period]{p.~\pageref*{nt:period}}}\\
+
+$T$ & Half-height of the integration rectangle &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+
+$O_\theta$ & Bound with constant depending on $\theta$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:Otheta]{p.~\pageref*{nt:Otheta}}}\\
+
+$e^{-8T}$ & Horizontal decay factor in the contour integral &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:decayT]{p.~\pageref*{nt:decayT}}}\\
+
+$e^{8t}$ & Exponential in the hyperbolic cotangent term &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:eightt]{p.~\pageref*{nt:eightt}}}\\
+
+$e^{8(t\pm Y)}$ & Exponentials in the shifted weight terms &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:eightshift]{p.~\pageref*{nt:eightshift}}}\\
+
+$e^{-8(t-Y)}$ & Tail scale of $W_Y$ for $t\geq Y$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:Wtail]{p.~\pageref*{nt:Wtail}}}\\
+
+$e^{p|\Im h|}$ & Growth factor for the prescribed difference &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:ghgrowth]{p.~\pageref*{nt:ghgrowth}}}\\
+
+$e^{-8|\Im\zeta|}$ & Kernel decay at the ends of the contour &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:zetadecay]{p.~\pageref*{nt:zetadecay}}}\\
+
+$e^{-8(|\Im\zeta|-|\Im\theta|)}$ &
+Relative decay on the shifted contour &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:relativedecay]{p.~\pageref*{nt:relativedecay}}}\\
+
+$z$ & Root of $z^2-2bz+1=0$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:root]{p.~\pageref*{nt:root}}}\\
+
+$e^{i\theta}$ & Exponential parametrization of a root &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:rootexp]{p.~\pageref*{nt:rootexp}}}\\
+
+$\omega$ & Disk variable in coefficient recovery &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}}\\
+
+$L_0$ & Disk function obtained from $Q$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:Lzero]{p.~\pageref*{nt:Lzero}}}\\
+
+$[\omega^j]$ & Extraction of the coefficient of $\omega^j$ &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:diskcoef]{p.~\pageref*{nt:diskcoef}}}\\
+
+$e^{-1/j}$ & Radius in Cauchy's coefficient formula &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:cauchyradius]{p.~\pageref*{nt:cauchyradius}}}\\
+
+$\psi$ & Angular variable in Cauchy's formula &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:angle]{p.~\pageref*{nt:angle}}}\\
+
+$e^{-1/j+i\psi}$ & Point on the integration circle &
+\mbox{\S\ref{sec:integral}} &
+\mbox{\hyperref[nt:cauchypoint]{p.~\pageref*{nt:cauchypoint}}}\\
+
+\midrule
+
+$A_p$ & Positive multiplicative constant in the propagation bound &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:Ap]{p.~\pageref*{nt:Ap}}}\\
+
+$a_p$ & Positive decay constant in the propagation bound &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:ap]{p.~\pageref*{nt:ap}}}\\
+$\min(1,t)$ & Factor controlling vanishing at the origin &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:smallt]{p.~\pageref*{nt:smallt}}}\\
+$\exp(-a_pNe^{-4t/3})$ & Decay from the high-order zero &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:propfactor]{p.~\pageref*{nt:propfactor}}}\\
+$e^{pt}$ & Growth factor on the imaginary axis &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:ept]{p.~\pageref*{nt:ept}}}\\
+
+$e^{-4t/3}$ & Strip decay factor in \eqref{eq:propagation} &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:stripdecay]{p.~\pageref*{nt:stripdecay}}}\\
+$A$ & Strip half-width $3\lambda$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+
+$\kappa$ & Strip exponent $\pi/(2A)=4/3$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+
+$\delta$ & Constant $3/4$ in the change of variable &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\
+
+$v$ & Complex coordinate $x+iy$ in the strip &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+
+$x$ & Real part of the strip coordinate &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:x]{p.~\pageref*{nt:x}}}\\
+
+$y$ & Imaginary part of the strip coordinate &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:y]{p.~\pageref*{nt:y}}}\\
+$A-|x|$ & Distance to the nearer strip boundary &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:stripdistance]{p.~\pageref*{nt:stripdistance}}}\\
+$\phi$ & Analytic change of variable through zero &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}}\\
+
+$\arcsin$ & Branch of the inverse sine through zero &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:arcsin]{p.~\pageref*{nt:arcsin}}}\\
+
+$Z$ & Transformed cosine $\cos\phi(v)$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:Z]{p.~\pageref*{nt:Z}}}\\
+
+$Z^2$ & Squared transformed cosine $\cos^2\phi(v)$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:Zsq]{p.~\pageref*{nt:Zsq}}}\\
+$G$ & Composite function $g(\phi(v))$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}}\\
+
+$\tau$ & Evaluation height in the transformed strip &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+
+$\mu$ & Auxiliary exponent $\kappa/2$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:mu]{p.~\pageref*{nt:mu}}}\\
+
+$\eta$ & Barrier parameter $e^{-(\kappa-\mu)A}/4$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+
+$U$ & Harmonic barrier with evaluation parameter $\tau$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+
+$e^{(\kappa-\mu)(y-\tau)}$ & Lower bound scale for $A-|x|$ in the barrier region &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:barrierfactor]{p.~\pageref*{nt:barrierfactor}}}\\
+$M_p$ & Sufficiently large constant depending only on $p$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+
+$\log$ & Natural logarithm &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:log]{p.~\pageref*{nt:log}}}\\
+
+$\alpha$ & Barrier coefficient $1/(A\kappa)$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}}\\
+
+$e^{-\kappa\tau}$ & Decay factor of $U(0,\tau)$ &
+\mbox{\S\ref{sec:propagation}} &
+\mbox{\hyperref[nt:taudecay]{p.~\pageref*{nt:taudecay}}}\\
+\midrule
+
+$e^{8Y}$ & Height factor in the integral bounds &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:eightY]{p.~\pageref*{nt:eightY}}}\\
+
+$e^{-\gamma t}$ & Net decay after multiplication by $e^{pt}$ &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:gammadecay]{p.~\pageref*{nt:gammadecay}}}\\
+$\rho$ & Integration variable $Ne^{-4t/3}$ &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+
+$N^{-3\gamma/4}$ & Order factor from the substitution for $\rho$ &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:Ngamma]{p.~\pageref*{nt:Ngamma}}}\\
+$g_N$ & Prescribed difference for the lower bound &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:gN]{p.~\pageref*{nt:gN}}}\\
+$\tan$ & Tangent &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:tan]{p.~\pageref*{nt:tan}}}\\
+$\tan(2h/3)^{2N}$ & Bounded factor in the prescribed difference &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:tanfactor]{p.~\pageref*{nt:tanfactor}}}\\
+$\tanh(2t/3)^{2N}$ & Positive factor on the imaginary axis &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:tanhfactor]{p.~\pageref*{nt:tanhfactor}}}\\
+$(\cos h)^{p-1}$ & Power defined by the right half-plane logarithm &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:power]{p.~\pageref*{nt:power}}}\\
+
+$R$ & Larger of $e^Y$ and $N^{3/4}$ &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$[\log R+1,\log R+2]$ & Integration interval for the lower bound &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:window]{p.~\pageref*{nt:window}}}\\
+$R^{-\gamma}$ & Integral scale on the selected interval &
+\mbox{\S\ref{sec:proof}} &
+\mbox{\hyperref[nt:Rdecay]{p.~\pageref*{nt:Rdecay}}}\\
+\midrule
+
+$D_1(m)$ & First-order error $S_p(q)-q$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:D1]{p.~\pageref*{nt:D1}}}\\
+
+$F_2$ & Second polynomial $Cu+c^2u^2$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:Ftwo]{p.~\pageref*{nt:Ftwo}}}\\
+
+$u_0$ & Real amplitude in the second-order calculation &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:amplitude]{p.~\pageref*{nt:amplitude}}}\\
+
+$r_0$ & Positive coefficient ratio $(2-\sqrt2)/6$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:rzero]{p.~\pageref*{nt:rzero}}}\\
+
+$q^2$ & Target coefficient of $B$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:qsq]{p.~\pageref*{nt:qsq}}}\\
+
+$q^3$ & Target coefficient of $B^2$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:qcube]{p.~\pageref*{nt:qcube}}}\\
+$D_2(m)$ & Second-order error in \eqref{eq:D2} &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:D2]{p.~\pageref*{nt:D2}}}\\
+
+$\ell_0$ & Constant-coordinate functional value, equal to zero &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:ellzero]{p.~\pageref*{nt:ellzero}}}\\
+
+$\sum_{\varnothing}$ & Empty sum, taken to be zero &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:empty]{p.~\pageref*{nt:empty}}}\\
+
+$b_0$ & Lower endpoint of an enclosure in parts per million &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:ppm]{p.~\pageref*{nt:ppm}}}\\
+
+$\mathbb Q(\sqrt2)$ & Quadratic field used for finite linear systems &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:field]{p.~\pageref*{nt:field}}}\\
+
+$q_-$ & Degree-13 alternating Taylor lower bound for $q$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:qminus]{p.~\pageref*{nt:qminus}}}\\
+
+$q_+$ & Degree-12 alternating Taylor upper bound for $q$ &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:qplus]{p.~\pageref*{nt:qplus}}}\\
+
+$q\,d/dq$ & Differential operator generating integer moments &
+\mbox{\S\ref{sec:checks}} &
+\mbox{\hyperref[nt:moment]{p.~\pageref*{nt:moment}}}\\
+
+\end{longtable}
+
+\end{document}

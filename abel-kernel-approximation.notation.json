@@ -1,0 +1,972 @@
+{
+  "labels": {
+    "nt:A": [
+      "5",
+      "9",
+      "section*.141"
+    ],
+    "nt:Ap": [
+      "5.1",
+      "9",
+      "section*.135"
+    ],
+    "nt:B": [
+      "2",
+      "2",
+      "section*.10"
+    ],
+    "nt:C": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:D": [
+      "2",
+      "3",
+      "section*.46"
+    ],
+    "nt:D1": [
+      "7",
+      "13",
+      "section*.174"
+    ],
+    "nt:D2": [
+      "7",
+      "13",
+      "section*.180"
+    ],
+    "nt:F": [
+      "2",
+      "2",
+      "section*.17"
+    ],
+    "nt:Fnext": [
+      "2",
+      "2",
+      "section*.20"
+    ],
+    "nt:Fone": [
+      "2",
+      "2",
+      "section*.18"
+    ],
+    "nt:Fprev": [
+      "2",
+      "2",
+      "section*.21"
+    ],
+    "nt:Ftwo": [
+      "7",
+      "13",
+      "section*.175"
+    ],
+    "nt:Fzero": [
+      "2",
+      "2",
+      "section*.19"
+    ],
+    "nt:G": [
+      "5",
+      "10",
+      "section*.152"
+    ],
+    "nt:H": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:Hsq": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:Im": [
+      "3",
+      "4",
+      "section*.88"
+    ],
+    "nt:K": [
+      "4",
+      "7",
+      "section*.116"
+    ],
+    "nt:L": [
+      "4.1",
+      "6",
+      "section*.112"
+    ],
+    "nt:Lzero": [
+      "4",
+      "8",
+      "section*.130"
+    ],
+    "nt:M": [
+      "5",
+      "10",
+      "section*.158"
+    ],
+    "nt:N": [
+      "2",
+      "2",
+      "section*.33"
+    ],
+    "nt:Ngamma": [
+      "6",
+      "11",
+      "section*.165"
+    ],
+    "nt:Ninverse": [
+      "2",
+      "3",
+      "section*.62"
+    ],
+    "nt:Nscale": [
+      "2",
+      "3",
+      "section*.61"
+    ],
+    "nt:O": [
+      "2",
+      "3",
+      "section*.60"
+    ],
+    "nt:Otheta": [
+      "4",
+      "7",
+      "section*.119"
+    ],
+    "nt:P": [
+      "2",
+      "3",
+      "section*.44"
+    ],
+    "nt:Q": [
+      "3",
+      "4",
+      "section*.89"
+    ],
+    "nt:R": [
+      "6",
+      "12",
+      "section*.171"
+    ],
+    "nt:Rdecay": [
+      "6",
+      "12",
+      "section*.173"
+    ],
+    "nt:Re": [
+      "3",
+      "4",
+      "section*.87"
+    ],
+    "nt:S": [
+      "2",
+      "3",
+      "section*.52"
+    ],
+    "nt:T": [
+      "4",
+      "7",
+      "section*.118"
+    ],
+    "nt:U": [
+      "5",
+      "10",
+      "section*.156"
+    ],
+    "nt:V": [
+      "2",
+      "2",
+      "section*.35"
+    ],
+    "nt:W": [
+      "4",
+      "6",
+      "section*.110"
+    ],
+    "nt:Wtail": [
+      "4",
+      "7",
+      "section*.123"
+    ],
+    "nt:X": [
+      "2",
+      "2",
+      "section*.27"
+    ],
+    "nt:Xp": [
+      "2",
+      "2",
+      "section*.32"
+    ],
+    "nt:Y": [
+      "3",
+      "5",
+      "section*.93"
+    ],
+    "nt:Z": [
+      "5",
+      "9",
+      "section*.150"
+    ],
+    "nt:Zsq": [
+      "5",
+      "9",
+      "section*.151"
+    ],
+    "nt:a": [
+      "2",
+      "2",
+      "section*.28"
+    ],
+    "nt:abs": [
+      "2",
+      "2",
+      "section*.31"
+    ],
+    "nt:alpha": [
+      "5",
+      "10",
+      "section*.160"
+    ],
+    "nt:amplitude": [
+      "7",
+      "13",
+      "section*.176"
+    ],
+    "nt:angle": [
+      "4",
+      "9",
+      "section*.133"
+    ],
+    "nt:ann": [
+      "3",
+      "4",
+      "section*.82"
+    ],
+    "nt:ap": [
+      "5.1",
+      "9",
+      "section*.136"
+    ],
+    "nt:arcsin": [
+      "5",
+      "9",
+      "section*.149"
+    ],
+    "nt:as": [
+      "2",
+      "2",
+      "section*.29"
+    ],
+    "nt:asymp": [
+      "2",
+      "3",
+      "section*.56"
+    ],
+    "nt:b": [
+      "3",
+      "4",
+      "section*.85"
+    ],
+    "nt:barrierfactor": [
+      "5",
+      "10",
+      "section*.157"
+    ],
+    "nt:beta": [
+      "2",
+      "2",
+      "section*.24"
+    ],
+    "nt:block": [
+      "2",
+      "4",
+      "section*.77"
+    ],
+    "nt:blockexp": [
+      "2",
+      "4",
+      "section*.78"
+    ],
+    "nt:bpm": [
+      "3.1",
+      "5",
+      "section*.101"
+    ],
+    "nt:c": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:cauchypoint": [
+      "4",
+      "9",
+      "section*.134"
+    ],
+    "nt:cauchyradius": [
+      "4",
+      "9",
+      "section*.132"
+    ],
+    "nt:ceiling": [
+      "2",
+      "4",
+      "section*.76"
+    ],
+    "nt:coef": [
+      "2",
+      "2",
+      "section*.23"
+    ],
+    "nt:comparison": [
+      "2",
+      "3",
+      "section*.54"
+    ],
+    "nt:cos": [
+      "2",
+      "2",
+      "section*.2"
+    ],
+    "nt:cosh": [
+      "3",
+      "5",
+      "section*.91"
+    ],
+    "nt:cot": [
+      "4",
+      "7",
+      "section*.115"
+    ],
+    "nt:coth": [
+      "4",
+      "6",
+      "section*.108"
+    ],
+    "nt:csq": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:d": [
+      "3",
+      "4",
+      "section*.84"
+    ],
+    "nt:decayT": [
+      "4",
+      "7",
+      "section*.120"
+    ],
+    "nt:deg": [
+      "2",
+      "3",
+      "section*.71"
+    ],
+    "nt:degreevalue": [
+      "2",
+      "3",
+      "section*.73"
+    ],
+    "nt:delta": [
+      "5",
+      "9",
+      "section*.143"
+    ],
+    "nt:dim": [
+      "2",
+      "3",
+      "section*.72"
+    ],
+    "nt:diskcoef": [
+      "4",
+      "9",
+      "section*.131"
+    ],
+    "nt:diskexp": [
+      "3",
+      "5",
+      "section*.90"
+    ],
+    "nt:dist": [
+      "2",
+      "3",
+      "section*.45"
+    ],
+    "nt:dualnorm": [
+      "3",
+      "4",
+      "section*.81"
+    ],
+    "nt:eY": [
+      "3",
+      "5",
+      "section*.95"
+    ],
+    "nt:eightY": [
+      "6",
+      "11",
+      "section*.162"
+    ],
+    "nt:eightshift": [
+      "4",
+      "7",
+      "section*.122"
+    ],
+    "nt:eightt": [
+      "4",
+      "7",
+      "section*.121"
+    ],
+    "nt:ell": [
+      "3",
+      "4",
+      "section*.79"
+    ],
+    "nt:ells": [
+      "3",
+      "4",
+      "section*.80"
+    ],
+    "nt:ellzero": [
+      "7",
+      "13",
+      "section*.181"
+    ],
+    "nt:empty": [
+      "7",
+      "13",
+      "section*.182"
+    ],
+    "nt:epY": [
+      "3",
+      "5",
+      "section*.96"
+    ],
+    "nt:ept": [
+      "5.1",
+      "9",
+      "section*.138"
+    ],
+    "nt:equiv": [
+      "2",
+      "3",
+      "section*.59"
+    ],
+    "nt:eta": [
+      "5",
+      "10",
+      "section*.155"
+    ],
+    "nt:exp": [
+      "2",
+      "2",
+      "section*.38"
+    ],
+    "nt:f": [
+      "3",
+      "5",
+      "section*.98"
+    ],
+    "nt:field": [
+      "7",
+      "14",
+      "section*.184"
+    ],
+    "nt:fthetagrowth": [
+      "4",
+      "7",
+      "section*.113"
+    ],
+    "nt:g": [
+      "3",
+      "5",
+      "section*.100"
+    ],
+    "nt:gN": [
+      "6",
+      "12",
+      "section*.167"
+    ],
+    "nt:gamma": [
+      "2",
+      "3",
+      "section*.65"
+    ],
+    "nt:gammadecay": [
+      "6",
+      "11",
+      "section*.163"
+    ],
+    "nt:ghgrowth": [
+      "4",
+      "8",
+      "section*.124"
+    ],
+    "nt:greater": [
+      "2",
+      "3",
+      "section*.58"
+    ],
+    "nt:h": [
+      "3",
+      "5",
+      "section*.99"
+    ],
+    "nt:i": [
+      "4",
+      "6",
+      "section*.106"
+    ],
+    "nt:inf": [
+      "2",
+      "3",
+      "section*.47"
+    ],
+    "nt:j": [
+      "2",
+      "3",
+      "section*.48"
+    ],
+    "nt:jbeta": [
+      "2",
+      "3",
+      "section*.49"
+    ],
+    "nt:jweight": [
+      "2",
+      "3",
+      "section*.50"
+    ],
+    "nt:k": [
+      "2",
+      "2",
+      "section*.15"
+    ],
+    "nt:kappa": [
+      "5",
+      "9",
+      "section*.142"
+    ],
+    "nt:lambda": [
+      "2",
+      "2",
+      "section*.4"
+    ],
+    "nt:leading": [
+      "2",
+      "3",
+      "section*.74"
+    ],
+    "nt:less": [
+      "2",
+      "3",
+      "section*.57"
+    ],
+    "nt:log": [
+      "5",
+      "10",
+      "section*.159"
+    ],
+    "nt:m": [
+      "2",
+      "2",
+      "section*.36"
+    ],
+    "nt:max": [
+      "2",
+      "3",
+      "section*.67"
+    ],
+    "nt:min": [
+      "2",
+      "3",
+      "section*.66"
+    ],
+    "nt:moment": [
+      "7",
+      "14",
+      "section*.187"
+    ],
+    "nt:mp": [
+      "2",
+      "3",
+      "section*.64"
+    ],
+    "nt:mscale": [
+      "2",
+      "3",
+      "section*.63"
+    ],
+    "nt:mu": [
+      "5",
+      "10",
+      "section*.154"
+    ],
+    "nt:n": [
+      "2.2",
+      "3",
+      "section*.69"
+    ],
+    "nt:norm": [
+      "2",
+      "2",
+      "section*.30"
+    ],
+    "nt:nscale": [
+      "2.2",
+      "3",
+      "section*.70"
+    ],
+    "nt:omega": [
+      "4",
+      "8",
+      "section*.129"
+    ],
+    "nt:order": [
+      "3.1",
+      "5",
+      "section*.103"
+    ],
+    "nt:p": [
+      "2",
+      "2",
+      "section*.25"
+    ],
+    "nt:period": [
+      "4",
+      "7",
+      "section*.117"
+    ],
+    "nt:phi": [
+      "5",
+      "9",
+      "section*.148"
+    ],
+    "nt:pi": [
+      "2",
+      "2",
+      "section*.1"
+    ],
+    "nt:power": [
+      "6",
+      "12",
+      "section*.168"
+    ],
+    "nt:ppm": [
+      "7",
+      "13",
+      "section*.183"
+    ],
+    "nt:propfactor": [
+      "5.1",
+      "9",
+      "section*.140"
+    ],
+    "nt:q": [
+      "2",
+      "2",
+      "section*.37"
+    ],
+    "nt:qcube": [
+      "7",
+      "13",
+      "section*.179"
+    ],
+    "nt:qexp": [
+      "2",
+      "2",
+      "section*.39"
+    ],
+    "nt:qj": [
+      "2",
+      "3",
+      "section*.51"
+    ],
+    "nt:qminimum": [
+      "3",
+      "5",
+      "section*.94"
+    ],
+    "nt:qminus": [
+      "7",
+      "14",
+      "section*.185"
+    ],
+    "nt:qplus": [
+      "7",
+      "14",
+      "section*.186"
+    ],
+    "nt:qsp": [
+      "2",
+      "2",
+      "section*.42"
+    ],
+    "nt:qsq": [
+      "7",
+      "13",
+      "section*.178"
+    ],
+    "nt:quotient": [
+      "3",
+      "4",
+      "section*.83"
+    ],
+    "nt:relative": [
+      "2",
+      "3",
+      "section*.53"
+    ],
+    "nt:relativedecay": [
+      "4",
+      "8",
+      "section*.126"
+    ],
+    "nt:reverse": [
+      "2",
+      "3",
+      "section*.55"
+    ],
+    "nt:rho": [
+      "6",
+      "11",
+      "section*.164"
+    ],
+    "nt:root": [
+      "4",
+      "8",
+      "section*.127"
+    ],
+    "nt:rootexp": [
+      "4",
+      "8",
+      "section*.128"
+    ],
+    "nt:rzero": [
+      "7",
+      "13",
+      "section*.177"
+    ],
+    "nt:s": [
+      "2",
+      "2",
+      "section*.22"
+    ],
+    "nt:sin": [
+      "2",
+      "2",
+      "section*.3"
+    ],
+    "nt:sinh": [
+      "3",
+      "5",
+      "section*.92"
+    ],
+    "nt:smallt": [
+      "5.1",
+      "9",
+      "section*.137"
+    ],
+    "nt:span": [
+      "2",
+      "2",
+      "section*.34"
+    ],
+    "nt:stripdecay": [
+      "5.1",
+      "9",
+      "section*.139"
+    ],
+    "nt:stripdistance": [
+      "5",
+      "9",
+      "section*.147"
+    ],
+    "nt:sup": [
+      "2",
+      "3",
+      "section*.68"
+    ],
+    "nt:t": [
+      "4",
+      "6",
+      "section*.109"
+    ],
+    "nt:tail": [
+      "2",
+      "4",
+      "section*.75"
+    ],
+    "nt:tan": [
+      "6",
+      "12",
+      "section*.166"
+    ],
+    "nt:tanfactor": [
+      "6",
+      "12",
+      "section*.169"
+    ],
+    "nt:tanh": [
+      "4",
+      "6",
+      "section*.107"
+    ],
+    "nt:tanhfactor": [
+      "6",
+      "12",
+      "section*.170"
+    ],
+    "nt:target": [
+      "2",
+      "2",
+      "section*.40"
+    ],
+    "nt:targetexp": [
+      "2",
+      "2",
+      "section*.43"
+    ],
+    "nt:targets": [
+      "2",
+      "2",
+      "section*.41"
+    ],
+    "nt:tau": [
+      "5",
+      "10",
+      "section*.153"
+    ],
+    "nt:taudecay": [
+      "5",
+      "11",
+      "section*.161"
+    ],
+    "nt:theta": [
+      "3",
+      "5",
+      "section*.97"
+    ],
+    "nt:tinverse": [
+      "4.1",
+      "6",
+      "section*.111"
+    ],
+    "nt:u": [
+      "2",
+      "2",
+      "section*.11"
+    ],
+    "nt:usq": [
+      "2",
+      "2",
+      "section*.12"
+    ],
+    "nt:v": [
+      "5",
+      "9",
+      "section*.144"
+    ],
+    "nt:w": [
+      "2",
+      "2",
+      "section*.13"
+    ],
+    "nt:weightcoef": [
+      "2",
+      "2",
+      "section*.26"
+    ],
+    "nt:wh": [
+      "3.1",
+      "5",
+      "section*.102"
+    ],
+    "nt:window": [
+      "6",
+      "12",
+      "section*.172"
+    ],
+    "nt:wk": [
+      "2",
+      "2",
+      "section*.16"
+    ],
+    "nt:wshift": [
+      "3",
+      "6",
+      "section*.104"
+    ],
+    "nt:wsq": [
+      "2",
+      "2",
+      "section*.14"
+    ],
+    "nt:x": [
+      "5",
+      "9",
+      "section*.145"
+    ],
+    "nt:xi": [
+      "3",
+      "4",
+      "section*.86"
+    ],
+    "nt:y": [
+      "5",
+      "9",
+      "section*.146"
+    ],
+    "nt:zeroorder": [
+      "3",
+      "6",
+      "section*.105"
+    ],
+    "nt:zeta": [
+      "4",
+      "7",
+      "section*.114"
+    ],
+    "nt:zetadecay": [
+      "4",
+      "8",
+      "section*.125"
+    ],
+    "sec:checks": [
+      "7",
+      "13",
+      "section.7"
+    ],
+    "sec:dual": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:integral": [
+      "4",
+      "6",
+      "section.4"
+    ],
+    "sec:model": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "sec:proof": [
+      "6",
+      "11",
+      "section.6"
+    ],
+    "sec:propagation": [
+      "5",
+      "9",
+      "section.5"
+    ]
+  },
+  "pdf": "cc41c5846432ad6c13288508e5e373cefbf21dc272c22cc848f5556a6f2b0850",
+  "source": "10ac78f98defb7e703812ed354471ecfbfd82e3ae1c625456395aa164a8bca9f",
+  "version": "1.0"
+}
